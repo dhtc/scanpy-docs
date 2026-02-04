@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/api/generated/scanpy.pl.spatial.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:52:27 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="scanpy.pl.spatial" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="scanpy.pl.spatial.html" />
+<meta property="og:site_name" content="Scanpy" />
+<meta property="og:image" content="../../_static/Scanpy_Logo_BrightFG.svg" />
+<meta property="og:image:alt" content="Scanpy" />
+
+    <title>scanpy.pl.spatial &#8212; scanpy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments4d59.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/scanpyd2ae.css?v=aeb9054f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton3129.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/katex-math2b1f.css?v=05624691" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min7991.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom798d.css?v=f42976a3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    
+    
+    <script src="../../_static/documentation_optionse617.js?v=e53b6a33"></script>
+    <script src="../../_static/doctools0367.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight5313.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min4664.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton7689.js?v=f281be69"></script>
+    <script defer="defer" src="../../_static/scripts/rtd-sphinx-searchca2f.js?v=2d20a6bd"></script>
+    <script src="../../_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script src="../../_static/katex.minf653.js?v=5cc8ed51"></script>
+    <script src="../../_static/auto-render.min0b72.js?v=af98beb9"></script>
+    <script src="../../_static/katex_autorenderer9f84.js?v=bebc588a"></script>
+    <script src="../../_static/design-tabs62df.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/scanpy.pl.spatial';</script>
+    
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="scanpy.pl.embedding" href="scanpy.pl.embedding.html" />
+    <link rel="prev" title="scanpy.pl.draw_graph" href="scanpy.pl.draw_graph.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="readthedocs-addons-api-version" content="1" />
+    
+
+  <script async type="text/javascript" src="https://scanpy.readthedocs.io/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="icb-scanpy" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/api/generated/scanpy.pl.spatial.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://scanpy.readthedocs.io/en/stable/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-light" alt="scanpy - Home"/>
+    <script>document.write(`<img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-dark" alt="scanpy - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/basics/index.html">Basics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/basics/clustering.html">Preprocessing and clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/basics/clustering-2017.html">Preprocessing and clustering 3k PBMCs (legacy workflow)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/basics/integrating-data-using-ingest.html">Integrating data using ingest and BBKNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/plotting/index.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/plotting/core.html">Core plotting functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/plotting/advanced.html">Customizing Scanpy plots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/trajectories/index.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/trajectories/paga-paul15.html">Trajectory inference for hematopoiesis in mouse</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tutorials/experimental/index.html">Experimental</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/experimental/pearson_residuals.html">How to preprocess UMI count data with analytic Pearson residuals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/experimental/dask.html">Using <code class="docutils literal notranslate"><span class="pre">dask</span></code> with Scanpy</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage-principles.html">Usage Principles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../how-to/index.html">How to</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/cell-cycle.html">Cell-Cycle Scoring and Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/knn-transformers.html">Using other kNN libraries in Scanpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/plotting-with-marsilea.html">Plotting with Marsilea</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../preprocessing.html">Preprocessing: <code class="docutils literal notranslate"><span class="pre">pp</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.calculate_qc_metrics.html">scanpy.pp.calculate_qc_metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_cells.html">scanpy.pp.filter_cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes.html">scanpy.pp.filter_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.highly_variable_genes.html">scanpy.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.log1p.html">scanpy.pp.log1p</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_total.html">scanpy.pp.normalize_total</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.regress_out.html">scanpy.pp.regress_out</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.scale.html">scanpy.pp.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.sample.html">scanpy.pp.sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.downsample_counts.html">scanpy.pp.downsample_counts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.recipe_zheng17.html">scanpy.pp.recipe_zheng17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.recipe_weinreb17.html">scanpy.pp.recipe_weinreb17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.recipe_seurat.html">scanpy.pp.recipe_seurat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.combat.html">scanpy.pp.combat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.scrublet.html">scanpy.pp.scrublet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.scrublet_simulate_doublets.html">scanpy.pp.scrublet_simulate_doublets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pp.neighbors.html">scanpy.pp.neighbors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tools.html">Tools: <code class="docutils literal notranslate"><span class="pre">tl</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.tsne.html">scanpy.tl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.umap.html">scanpy.tl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.draw_graph.html">scanpy.tl.draw_graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.diffmap.html">scanpy.tl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.embedding_density.html">scanpy.tl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.leiden.html">scanpy.tl.leiden</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dendrogram.html">scanpy.tl.dendrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dpt.html">scanpy.tl.dpt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.paga.html">scanpy.tl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.ingest.html">scanpy.tl.ingest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.rank_genes_groups.html">scanpy.tl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.filter_rank_genes_groups.html">scanpy.tl.filter_rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.marker_gene_overlap.html">scanpy.tl.marker_gene_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes.html">scanpy.tl.score_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes_cell_cycle.html">scanpy.tl.score_genes_cell_cycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.sim.html">scanpy.tl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../plotting.html">Plotting: <code class="docutils literal notranslate"><span class="pre">pl</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.scatter.html">scanpy.pl.scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.heatmap.html">scanpy.pl.heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dotplot.html">scanpy.pl.dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.tracksplot.html">scanpy.pl.tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.violin.html">scanpy.pl.violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.stacked_violin.html">scanpy.pl.stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.matrixplot.html">scanpy.pl.matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.clustermap.html">scanpy.pl.clustermap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.ranking.html">scanpy.pl.ranking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dendrogram.html">scanpy.pl.dendrogram</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="classes/scanpy.pl.DotPlot.html">scanpy.pl.DotPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_COLORMAP.html">scanpy.pl.DotPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_COLOR_ON.html">scanpy.pl.DotPlot.DEFAULT_COLOR_ON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_DOT_MAX.html">scanpy.pl.DotPlot.DEFAULT_DOT_MAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_DOT_MIN.html">scanpy.pl.DotPlot.DEFAULT_DOT_MIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH.html">scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT.html">scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.legend.html">scanpy.pl.DotPlot.legend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.DotPlot.style.html">scanpy.pl.DotPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.html">scanpy.pl.MatrixPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.DEFAULT_COLORMAP.html">scanpy.pl.MatrixPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.MatrixPlot.style.html">scanpy.pl.MatrixPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.html">scanpy.pl.StackedViolin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_COLORMAP.html">scanpy.pl.StackedViolin.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_CUT.html">scanpy.pl.StackedViolin.DEFAULT_CUT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM.html">scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_INNER.html">scanpy.pl.StackedViolin.DEFAULT_INNER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_JITTER.html">scanpy.pl.StackedViolin.DEFAULT_JITTER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE.html">scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH.html">scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE.html">scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX.html">scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT.html">scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.DEFAULT_YLIM.html">scanpy.pl.StackedViolin.DEFAULT_YLIM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classes/scanpy.pl.StackedViolin.style.html">scanpy.pl.StackedViolin.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.highest_expr_genes.html">scanpy.pl.highest_expr_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.highly_variable_genes.html">scanpy.pl.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.scrublet_score_distribution.html">scanpy.pl.scrublet_score_distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.pca.html">scanpy.pl.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.pca_loadings.html">scanpy.pl.pca_loadings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.pca_variance_ratio.html">scanpy.pl.pca_variance_ratio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.pca_overview.html">scanpy.pl.pca_overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.tsne.html">scanpy.pl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.umap.html">scanpy.pl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.diffmap.html">scanpy.pl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.draw_graph.html">scanpy.pl.draw_graph</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">scanpy.pl.spatial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.embedding.html">scanpy.pl.embedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.embedding_density.html">scanpy.pl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.dpt_groups_pseudotime.html">scanpy.pl.dpt_groups_pseudotime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.dpt_timeseries.html">scanpy.pl.dpt_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.paga.html">scanpy.pl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.paga_path.html">scanpy.pl.paga_path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.paga_compare.html">scanpy.pl.paga_compare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.correlation_matrix.html">scanpy.pl.correlation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups.html">scanpy.pl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_violin.html">scanpy.pl.rank_genes_groups_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_stacked_violin.html">scanpy.pl.rank_genes_groups_stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_heatmap.html">scanpy.pl.rank_genes_groups_heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_dotplot.html">scanpy.pl.rank_genes_groups_dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_matrixplot.html">scanpy.pl.rank_genes_groups_matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.rank_genes_groups_tracksplot.html">scanpy.pl.rank_genes_groups_tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scanpy.pl.sim.html">scanpy.pl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../io.html">Reading and Writing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.write.html">scanpy.write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read.html">scanpy.read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_h5.html">scanpy.read_10x_h5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_mtx.html">scanpy.read_10x_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_visium.html">scanpy.read_visium</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_h5ad.html">scanpy.read_h5ad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_csv.html">scanpy.read_csv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_excel.html">scanpy.read_excel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_hdf.html">scanpy.read_hdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_loom.html">scanpy.read_loom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_mtx.html">scanpy.read_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_text.html">scanpy.read_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_umi_tools.html">scanpy.read_umi_tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../get.html">Get object from <code class="docutils literal notranslate"><span class="pre">AnnData</span></code>: <code class="docutils literal notranslate"><span class="pre">get</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.obs_df.html">scanpy.get.obs_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.var_df.html">scanpy.get.var_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.rank_genes_groups_df.html">scanpy.get.rank_genes_groups_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.aggregate.html">scanpy.get.aggregate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../queries.html">Queries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.biomart_annotations.html">scanpy.queries.biomart_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.gene_coordinates.html">scanpy.queries.gene_coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.mitochondrial_genes.html">scanpy.queries.mitochondrial_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.enrich.html">scanpy.queries.enrich</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../metrics.html">Metrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.modularity.html">scanpy.metrics.modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.confusion_matrix.html">scanpy.metrics.confusion_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.gearys_c.html">scanpy.metrics.gearys_c</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.morans_i.html">scanpy.metrics.morans_i</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../experimental.html">Experimental</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals.html">scanpy.experimental.pp.normalize_pearson_residuals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals_pca.html">scanpy.experimental.pp.normalize_pearson_residuals_pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.highly_variable_genes.html">scanpy.experimental.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.recipe_pearson_residuals.html">scanpy.experimental.pp.recipe_pearson_residuals</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../classes.html">Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Neighbors.html">scanpy.Neighbors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.connectivities.html">scanpy.Neighbors.connectivities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances.html">scanpy.Neighbors.distances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances_dpt.html">scanpy.Neighbors.distances_dpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_basis.html">scanpy.Neighbors.eigen_basis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_values.html">scanpy.Neighbors.eigen_values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.rp_forest.html">scanpy.Neighbors.rp_forest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions.html">scanpy.Neighbors.transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions_sym.html">scanpy.Neighbors.transitions_sym</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_eigen.html">scanpy.Neighbors.compute_eigen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_neighbors.html">scanpy.Neighbors.compute_neighbors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_transitions.html">scanpy.Neighbors.compute_transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.to_igraph.html">scanpy.Neighbors.to_igraph</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../settings.html">Settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.set_figure_params.html">scanpy.set_figure_params</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.settings.html">scanpy.settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.N_PCS.html">scanpy.settings.N_PCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autosave.html">scanpy.settings.autosave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autoshow.html">scanpy.settings.autoshow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cache_compression.html">scanpy.settings.cache_compression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cachedir.html">scanpy.settings.cachedir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.categories_to_ignore.html">scanpy.settings.categories_to_ignore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.datasetdir.html">scanpy.settings.datasetdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.figdir.html">scanpy.settings.figdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_data.html">scanpy.settings.file_format_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_figs.html">scanpy.settings.file_format_figs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logfile.html">scanpy.settings.logfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logpath.html">scanpy.settings.logpath</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.max_memory.html">scanpy.settings.max_memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.n_jobs.html">scanpy.settings.n_jobs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.plot_suffix.html">scanpy.settings.plot_suffix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.verbosity.html">scanpy.settings.verbosity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.writedir.html">scanpy.settings.writedir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Verbosity.html">scanpy.Verbosity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.level.html">scanpy.Verbosity.level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.error.html">scanpy.Verbosity.error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.warning.html">scanpy.Verbosity.warning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.info.html">scanpy.Verbosity.info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.hint.html">scanpy.Verbosity.hint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.debug.html">scanpy.Verbosity.debug</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.override.html">scanpy.Verbosity.override</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_header.html">scanpy.logging.print_header</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.blobs.html">scanpy.datasets.blobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.ebi_expression_atlas.html">scanpy.datasets.ebi_expression_atlas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.krumsiek11.html">scanpy.datasets.krumsiek11</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.moignard15.html">scanpy.datasets.moignard15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k.html">scanpy.datasets.pbmc3k</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k_processed.html">scanpy.datasets.pbmc3k_processed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc68k_reduced.html">scanpy.datasets.pbmc68k_reduced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.paul15.html">scanpy.datasets.paul15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.toggleswitch.html">scanpy.datasets.toggleswitch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.visium_sge.html">scanpy.datasets.visium_sge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../deprecated.html">Deprecated functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes_dispersion.html">scanpy.pp.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_per_cell.html">scanpy.pp.normalize_per_cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.subsample.html">scanpy.pp.subsample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.filter_genes_dispersion.html">scanpy.pl.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.louvain.html">scanpy.tl.louvain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_versions.html">scanpy.logging.print_versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../external/index.html">External API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/preprocessing.html">Preprocessing: PP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.bbknn.html">scanpy.external.pp.bbknn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.harmony_integrate.html">scanpy.external.pp.harmony_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.mnn_correct.html">scanpy.external.pp.mnn_correct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.scanorama_integrate.html">scanpy.external.pp.scanorama_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.hashsolo.html">scanpy.external.pp.hashsolo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.dca.html">scanpy.external.pp.dca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.magic.html">scanpy.external.pp.magic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/tools.html">Tools: TL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phate.html">scanpy.external.tl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.trimap.html">scanpy.external.tl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sam.html">scanpy.external.tl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phenograph.html">scanpy.external.tl.phenograph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.harmony_timeseries.html">scanpy.external.tl.harmony_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.wishbone.html">scanpy.external.tl.wishbone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir_results.html">scanpy.external.tl.palantir_results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sandbag.html">scanpy.external.tl.sandbag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.cyclone.html">scanpy.external.tl.cyclone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/plotting.html">Plotting: PL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.phate.html">scanpy.external.pl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.trimap.html">scanpy.external.pl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.sam.html">scanpy.external.pl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.wishbone_marker_trajectory.html">scanpy.external.pl.wishbone_marker_trajectory</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/exporting.html">Exporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.spring_project.html">scanpy.external.exporting.spring_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.cellbrowser.html">scanpy.external.exporting.cellbrowser</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ecosystem.html">Ecosystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-notes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community.html">Community</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../news.html">News</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../dev/index.html">Contributing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/code.html">Contributing code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/getting-set-up.html">Getting set up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/testing.html">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/documentation.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/ci.html">CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/versioning.html">Versioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/release.html">Making a release</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/scverse/scanpy" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/api/generated/scanpy.pl.spatial.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>scanpy.pl.spatial</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scanpy.pl.spatial"><code class="docutils literal notranslate"><span class="pre">spatial()</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="scanpy-pl-spatial">
+<h1>scanpy.pl.spatial<a class="headerlink" href="#scanpy-pl-spatial" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="scanpy.pl.spatial">
+<span class="sig-prename descclassname"><span class="pre">scanpy.pl.</span></span><span class="sig-name descname"><span class="pre">spatial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask_obs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_symbols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'grey'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neighbors_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrows_kwds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2d'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">na_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">na_in_legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_fontsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_fontweight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'bold'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'right</span> <span class="pre">margin'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_fontoutline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'right'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vcenter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_outline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outline_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.3,</span> <span class="pre">0.05)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outline_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('black',</span> <span class="pre">'white')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ncols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hspace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wspace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spatial'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">img</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">img_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_empty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">library_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_empty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crop_coord</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_img</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spot_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/scverse/scanpy/tree/1.12/src/scanpy/plotting/_tools/scatterplots.py#L946-L1075"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scanpy.pl.spatial" title="Link to this definition">#</a></dt>
+<dd><p>Scatter plot in spatial coordinates.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 1.11.0: </span>Use <a class="reference external" href="https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html#squidpy.pl.spatial_scatter" title="(in Project name not set v1.7.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">squidpy.pl.spatial_scatter()</span></code></a> instead.</p>
+</div>
+<p>This function allows overlaying data on top of images.
+Use the parameter <code class="docutils literal notranslate"><span class="pre">img_key</span></code> to see the image in the background
+And the parameter <code class="docutils literal notranslate"><span class="pre">library_id</span></code> to select the image.
+By default, <code class="docutils literal notranslate"><span class="pre">'hires'</span></code> and <code class="docutils literal notranslate"><span class="pre">'lowres'</span></code> are attempted.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">crop_coord</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_img</span></code>, and <code class="docutils literal notranslate"><span class="pre">bw</span></code> to control how it is displayed.
+Use <code class="docutils literal notranslate"><span class="pre">size</span></code> to scale the size of the Visium spots plotted on top.</p>
+<p>As this function is designed to for imaging data, there are two key assumptions
+about how coordinates are handled:</p>
+<p>1. The origin (e.g <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>) is at the top left – as is common convention
+with image data.</p>
+<p>2. Coordinates are in the pixel space of the source image, so an equal
+aspect ratio is assumed.</p>
+<p>If your anndata object has a <code class="docutils literal notranslate"><span class="pre">&quot;spatial&quot;</span></code> entry in <code class="docutils literal notranslate"><span class="pre">.uns</span></code>, the <code class="docutils literal notranslate"><span class="pre">img_key</span></code>
+and <code class="docutils literal notranslate"><span class="pre">library_id</span></code> parameters to find values for <code class="docutils literal notranslate"><span class="pre">img</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_factor</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">spot_size</span></code> arguments. Alternatively, these values be passed directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>adata</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.html#anndata.AnnData" title="(in anndata v0.12.7)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnnData</span></code></a></span></span></dt></dt><dd><p>Annotated data matrix.</p>
+</dd>
+<dt><strong>color</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Keys for annotations of observations/cells or variables/genes, e.g.,
+<code class="docutils literal notranslate"><span class="pre">'ann1'</span></code> or <code class="docutils literal notranslate"><span class="pre">['ann1',</span> <span class="pre">'ann2']</span></code>.</p>
+</dd>
+<dt><strong>gene_symbols</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Column name in <code class="docutils literal notranslate"><span class="pre">.var</span></code> DataFrame that stores gene symbols. By default <code class="docutils literal notranslate"><span class="pre">var_names</span></code>
+refer to the index column of the <code class="docutils literal notranslate"><span class="pre">.var</span></code> DataFrame. Setting this option allows
+alternative names to be used.</p>
+</dd>
+<dt><strong>use_raw</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Use <code class="docutils literal notranslate"><span class="pre">.raw</span></code> attribute of <code class="docutils literal notranslate"><span class="pre">adata</span></code> for coloring with gene expression. If <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code> if <code class="docutils literal notranslate"><span class="pre">layer</span></code> isn’t provided and <code class="docutils literal notranslate"><span class="pre">adata.raw</span></code> is present.</p>
+</dd>
+<dt><strong>layer</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Name of the AnnData object layer that wants to be plotted. By default
+adata.raw.X is plotted. If <code class="docutils literal notranslate"><span class="pre">use_raw=False</span></code> is set, then <code class="docutils literal notranslate"><span class="pre">adata.X</span></code> is plotted.
+If <code class="docutils literal notranslate"><span class="pre">layer</span></code> is set to a valid layer name, then the layer is plotted. <code class="docutils literal notranslate"><span class="pre">layer</span></code>
+takes precedence over <code class="docutils literal notranslate"><span class="pre">use_raw</span></code>.</p>
+</dd>
+<dt><strong>library_id</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Empty</span></code></span> (default: <code class="docutils literal notranslate"><span class="pre">_empty</span></code>)</span></dt></dt><dd><p>library_id for Visium data, e.g. key in <code class="docutils literal notranslate"><span class="pre">adata.uns[&quot;spatial&quot;]</span></code>.</p>
+</dd>
+<dt><strong>img_key</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Empty</span></code></span> (default: <code class="docutils literal notranslate"><span class="pre">_empty</span></code>)</span></dt></dt><dd><p>Key for image data, used to get <code class="docutils literal notranslate"><span class="pre">img</span></code> and <code class="docutils literal notranslate"><span class="pre">scale_factor</span></code> from <code class="docutils literal notranslate"><span class="pre">&quot;images&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">&quot;scalefactors&quot;</span></code> entires for this library. To use spatial coordinates,
+but not plot an image, pass <code class="docutils literal notranslate"><span class="pre">img_key=None</span></code>.</p>
+</dd>
+<dt><strong>img</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>image data to plot, overrides <code class="docutils literal notranslate"><span class="pre">img_key</span></code>.</p>
+</dd>
+<dt><strong>scale_factor</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Scaling factor used to map from coordinate space to pixel space.
+Found by default if <code class="docutils literal notranslate"><span class="pre">library_id</span></code> and <code class="docutils literal notranslate"><span class="pre">img_key</span></code> can be resolved.
+Otherwise defaults to <code class="docutils literal notranslate"><span class="pre">1.</span></code>.</p>
+</dd>
+<dt><strong>spot_size</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Diameter of spot (in coordinate space) for each point. Diameter
+in pixels of the spots will be <code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">*</span> <span class="pre">spot_size</span> <span class="pre">*</span> <span class="pre">scale_factor</span></code>.
+This argument is required if it cannot be resolved from library info.</p>
+</dd>
+<dt><strong>crop_coord</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Coordinates to use for cropping the image (left, right, top, bottom).
+These coordinates are expected to be in pixel space (same as <code class="docutils literal notranslate"><span class="pre">basis</span></code>)
+and will be transformed by <code class="docutils literal notranslate"><span class="pre">scale_factor</span></code>.
+If not provided, image is automatically cropped to bounds of <code class="docutils literal notranslate"><span class="pre">basis</span></code>,
+plus a border.</p>
+</dd>
+<dt><strong>alpha_img</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</span></dt></dt><dd><p>Alpha value for image.</p>
+</dd>
+<dt><strong>bw</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</span></dt></dt><dd><p>Plot image data in gray scale.</p>
+</dd>
+<dt><strong>sort_order</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</span></dt></dt><dd><p>For continuous annotations used as color parameter, plot data points
+with higher values on top of others.</p>
+</dd>
+<dt><strong>groups</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Restrict to a few categories in categorical observation annotation.
+The default is not to restrict to any groups.</p>
+</dd>
+<dt><strong>dimensions</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>]] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>0-indexed dimensions of the embedding to plot as integers. E.g. [(0, 1), (1, 2)].
+Unlike <code class="docutils literal notranslate"><span class="pre">components</span></code>, this argument is used in the same way as <code class="docutils literal notranslate"><span class="pre">colors</span></code>, e.g. is
+used to specify a single plot at a time. Will eventually replace the components
+argument.</p>
+</dd>
+<dt><strong>components</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>For instance, <code class="docutils literal notranslate"><span class="pre">['1,2',</span> <span class="pre">'2,3']</span></code>. To plot all available components use
+<code class="docutils literal notranslate"><span class="pre">components='all'</span></code>.</p>
+</dd>
+<dt><strong>projection</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.14)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<code class="docutils literal notranslate"><span class="pre">'2d'</span></code>, <code class="docutils literal notranslate"><span class="pre">'3d'</span></code>]</span> (default: <code class="docutils literal notranslate"><span class="pre">'2d'</span></code>)</span></dt></dt><dd><p>Projection of plot (default: <code class="docutils literal notranslate"><span class="pre">'2d'</span></code>).</p>
+</dd>
+<dt><strong>legend_loc</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.14)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<code class="docutils literal notranslate"><span class="pre">'none'</span></code>, <code class="docutils literal notranslate"><span class="pre">'right</span> <span class="pre">margin'</span></code>, <code class="docutils literal notranslate"><span class="pre">'on</span> <span class="pre">data'</span></code>, <code class="docutils literal notranslate"><span class="pre">'on</span> <span class="pre">data</span> <span class="pre">export'</span></code>, <code class="docutils literal notranslate"><span class="pre">'best'</span></code>, <code class="docutils literal notranslate"><span class="pre">'upper</span> <span class="pre">right'</span></code>, <code class="docutils literal notranslate"><span class="pre">'upper</span> <span class="pre">left'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lower</span> <span class="pre">left'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lower</span> <span class="pre">right'</span></code>, <code class="docutils literal notranslate"><span class="pre">'right'</span></code>, <code class="docutils literal notranslate"><span class="pre">'center</span> <span class="pre">left'</span></code>, <code class="docutils literal notranslate"><span class="pre">'center</span> <span class="pre">right'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lower</span> <span class="pre">center'</span></code>, <code class="docutils literal notranslate"><span class="pre">'upper</span> <span class="pre">center'</span></code>, <code class="docutils literal notranslate"><span class="pre">'center'</span></code>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">'right</span> <span class="pre">margin'</span></code>)</span></dt></dt><dd><p>Location of legend, either <code class="docutils literal notranslate"><span class="pre">'on</span> <span class="pre">data'</span></code>, <code class="docutils literal notranslate"><span class="pre">'right</span> <span class="pre">margin'</span></code>, <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+or a valid keyword for the <code class="docutils literal notranslate"><span class="pre">loc</span></code> parameter of <a class="reference external" href="https://matplotlib.org/stable/api/legend_api.html#matplotlib.legend.Legend" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Legend</span></code></a>.</p>
+</dd>
+<dt><strong>legend_fontsize</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.14)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<code class="docutils literal notranslate"><span class="pre">'xx-small'</span></code>, <code class="docutils literal notranslate"><span class="pre">'x-small'</span></code>, <code class="docutils literal notranslate"><span class="pre">'small'</span></code>, <code class="docutils literal notranslate"><span class="pre">'medium'</span></code>, <code class="docutils literal notranslate"><span class="pre">'large'</span></code>, <code class="docutils literal notranslate"><span class="pre">'x-large'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xx-large'</span></code>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Numeric size in pt or string describing the size.
+See <a class="reference external" href="https://matplotlib.org/stable/api/text_api.html#matplotlib.text.Text.set_fontsize" title="(in Matplotlib v3.10.8)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_fontsize()</span></code></a>.</p>
+</dd>
+<dt><strong>legend_fontweight</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.14)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<code class="docutils literal notranslate"><span class="pre">'light'</span></code>, <code class="docutils literal notranslate"><span class="pre">'normal'</span></code>, <code class="docutils literal notranslate"><span class="pre">'medium'</span></code>, <code class="docutils literal notranslate"><span class="pre">'semibold'</span></code>, <code class="docutils literal notranslate"><span class="pre">'bold'</span></code>, <code class="docutils literal notranslate"><span class="pre">'heavy'</span></code>, <code class="docutils literal notranslate"><span class="pre">'black'</span></code>]</span> (default: <code class="docutils literal notranslate"><span class="pre">'bold'</span></code>)</span></dt></dt><dd><p>Legend font weight. A numeric value in range 0-1000 or a string.
+Defaults to <code class="docutils literal notranslate"><span class="pre">'bold'</span></code> if <code class="docutils literal notranslate"><span class="pre">legend_loc</span> <span class="pre">==</span> <span class="pre">'on</span> <span class="pre">data'</span></code>, otherwise to <code class="docutils literal notranslate"><span class="pre">'normal'</span></code>.
+See <a class="reference external" href="https://matplotlib.org/stable/api/text_api.html#matplotlib.text.Text.set_fontweight" title="(in Matplotlib v3.10.8)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_fontweight()</span></code></a>.</p>
+</dd>
+<dt><strong>legend_fontoutline</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Line width of the legend font outline in pt. Draws a white outline using
+the path effect <a class="reference external" href="https://matplotlib.org/stable/api/patheffects_api.html#matplotlib.patheffects.withStroke" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">withStroke</span></code></a>.</p>
+</dd>
+<dt><strong>size</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</span></dt></dt><dd><p>Point size. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, is automatically computed as 120000 / n_cells.
+Can be a sequence containing the size for each cell. The order should be
+the same as in adata.obs.</p>
+</dd>
+<dt><strong>color_map</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.Colormap.html#matplotlib.colors.Colormap" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Colormap</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Color map to use for continous variables. Can be a name or a
+<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.Colormap.html#matplotlib.colors.Colormap" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Colormap</span></code></a> instance (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;magma</span></code>”, <code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>
+or <code class="docutils literal notranslate"><span class="pre">mpl.cm.cividis</span></code>), see <a class="reference external" href="https://matplotlib.org/stable/api/cm_api.html#matplotlib.cm.ColormapRegistry.get_cmap" title="(in Matplotlib v3.10.8)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_cmap()</span></code></a>.
+If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the value of <code class="docutils literal notranslate"><span class="pre">mpl.rcParams[&quot;image.cmap&quot;]</span></code> is used.
+The default <code class="docutils literal notranslate"><span class="pre">color_map</span></code> can be set using <a class="reference internal" href="../../generated/scanpy.set_figure_params.html#scanpy.set_figure_params" title="scanpy.set_figure_params"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_figure_params()</span></code></a>.</p>
+</dd>
+<dt><strong>palette</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://matplotlib.org/cycler/generated/cycler.Cycler.html#cycler.Cycler" title="(in cycler v0.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Cycler</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Colors to use for plotting categorical annotation groups.
+The palette can be a valid <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.ListedColormap.html#matplotlib.colors.ListedColormap" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ListedColormap</span></code></a> name
+(<code class="docutils literal notranslate"><span class="pre">'Set2'</span></code>, <code class="docutils literal notranslate"><span class="pre">'tab20'</span></code>, …), a <a class="reference external" href="https://matplotlib.org/cycler/generated/cycler.Cycler.html#cycler.Cycler" title="(in cycler v0.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Cycler</span></code></a> object, a dict mapping
+categories to colors, or a sequence of colors. Colors must be valid to
+matplotlib. (see <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.is_color_like.html#matplotlib.colors.is_color_like" title="(in Matplotlib v3.10.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_color_like()</span></code></a>).
+If <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">mpl.rcParams[&quot;axes.prop_cycle&quot;]</span></code> is used unless the categorical
+variable already has colors stored in <code class="docutils literal notranslate"><span class="pre">adata.uns[&quot;{var}_colors&quot;]</span></code>.
+If provided, values of <code class="docutils literal notranslate"><span class="pre">adata.uns[&quot;{var}_colors&quot;]</span></code> will be set.</p>
+</dd>
+<dt><strong>frameon</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Draw a frame around the scatter plot. Defaults to value set in
+<a class="reference internal" href="../../generated/scanpy.set_figure_params.html#scanpy.set_figure_params" title="scanpy.set_figure_params"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_figure_params()</span></code></a>, defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><strong>title</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Provide title for panels either as string or list of strings,
+e.g. <code class="docutils literal notranslate"><span class="pre">['title1',</span> <span class="pre">'title2',</span> <span class="pre">...]</span></code>.</p>
+</dd>
+<dt><strong>colorbar_loc</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.14)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<code class="docutils literal notranslate"><span class="pre">'right'</span></code>, <code class="docutils literal notranslate"><span class="pre">'left'</span></code>, <code class="docutils literal notranslate"><span class="pre">'top'</span></code>, <code class="docutils literal notranslate"><span class="pre">'bottom'</span></code>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">'right'</span></code>)</span></dt></dt><dd><p>Where to place the colorbar for continous variables. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, no colorbar
+is added.</p>
+</dd>
+<dt><strong>na_color</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Color to use for null or masked values. Can be anything matplotlib accepts as a
+color. Used for all points if <code class="docutils literal notranslate"><span class="pre">color=None</span></code>.</p>
+</dd>
+<dt><strong>na_in_legend</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</span></dt></dt><dd><p>If there are missing values, whether they get an entry in the legend. Currently
+only implemented for categorical legends.</p>
+</dd>
+<dt><strong>vmin</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>The value representing the lower limit of the color scale. Values smaller than vmin are plotted
+with the same color as vmin. vmin can be a number, a string, a function or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If
+vmin is a string and has the format <code class="docutils literal notranslate"><span class="pre">pN</span></code>, this is interpreted as a vmin=percentile(N).
+For example vmin=’p1.5’ is interpreted as the 1.5 percentile. If vmin is function, then
+vmin is interpreted as the return value of the function over the list of values to plot.
+For example to set vmin tp the mean of the values to plot, <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">my_vmin(values):</span> <span class="pre">return</span>
+<span class="pre">np.mean(values)</span></code> and then set <code class="docutils literal notranslate"><span class="pre">vmin=my_vmin</span></code>. If vmin is None (default) an automatic
+minimum value is used as defined by matplotlib <code class="docutils literal notranslate"><span class="pre">scatter</span></code> function. When making multiple
+plots, vmin can be a list of values, one for each plot. For example <code class="docutils literal notranslate"><span class="pre">vmin=[0.1,</span> <span class="pre">'p1',</span> <span class="pre">None,</span> <span class="pre">my_vmin]</span></code></p>
+</dd>
+<dt><strong>vmax</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>The value representing the upper limit of the color scale. The format is the same as for <code class="docutils literal notranslate"><span class="pre">vmin</span></code>.</p>
+</dd>
+<dt><strong>vcenter</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>The value representing the center of the color scale. Useful for diverging colormaps.
+The format is the same as for <code class="docutils literal notranslate"><span class="pre">vmin</span></code>.
+Example: <code class="docutils literal notranslate"><span class="pre">sc.pl.umap(adata,</span> <span class="pre">color='TREM2',</span> <span class="pre">vcenter='p50',</span> <span class="pre">cmap='RdBu_r')</span></code></p>
+</dd>
+<dt><strong>add_outline</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</span></dt></dt><dd><p>If set to True, this will add a thin border around groups of dots. In some situations
+this can enhance the aesthetics of the resulting image</p>
+</dd>
+<dt><strong>outline_color</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span> (default: <code class="docutils literal notranslate"><span class="pre">('black',</span> <span class="pre">'white')</span></code>)</span></dt></dt><dd><p>Tuple with two valid color names used to adjust the add_outline. The first color is the
+border color (default: black), while the second color is a gap color between the
+border color and the scatter dot (default: white).</p>
+</dd>
+<dt><strong>outline_width</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span> (default: <code class="docutils literal notranslate"><span class="pre">(0.3,</span> <span class="pre">0.05)</span></code>)</span></dt></dt><dd><p>Tuple with two width numbers used to adjust the outline. The first value is the width
+of the border color as a fraction of the scatter dot size (default: 0.3). The second value is
+width of the gap color (default: 0.05).</p>
+</dd>
+<dt><strong>ncols</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">4</span></code>)</span></dt></dt><dd><p>Number of panels per row.</p>
+</dd>
+<dt><strong>wspace</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Adjust the width of the space between multiple panels.</p>
+</dd>
+<dt><strong>hspace</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">0.25</span></code>)</span></dt></dt><dd><p>Adjust the height of the space between multiple panels.</p>
+</dd>
+<dt><strong>return_fig</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Return the matplotlib figure.</p>
+</dd>
+<dt><strong>kwargs</strong></dt><dd><p>Arguments to pass to <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.scatter.html#matplotlib.pyplot.scatter" title="(in Matplotlib v3.10.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">matplotlib.pyplot.scatter()</span></code></a>,
+for instance: the maximum and minimum values (e.g. <code class="docutils literal notranslate"><span class="pre">vmin=-2,</span> <span class="pre">vmax=5</span></code>).</p>
+</dd>
+<dt><strong>show</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>Show the plot, do not return axis.</p>
+</dd>
+<dt><strong>save</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> or a <code class="docutils literal notranslate"><span class="pre">str</span></code>, save the figure.
+A string is appended to the default filename.
+Infer the filetype if ending on {<code class="docutils literal notranslate"><span class="pre">'.pdf'</span></code>, <code class="docutils literal notranslate"><span class="pre">'.png'</span></code>, <code class="docutils literal notranslate"><span class="pre">'.svg'</span></code>}.
+(deprecated in favour of <code class="docutils literal notranslate"><span class="pre">sc.pl.plot(show=False).figure.savefig()</span></code>).</p>
+</dd>
+<dt><strong>ax</strong> <span class="classifier"><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</span></dt></dt><dd><p>A matplotlib axes object. Only works if plotting a single component.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a> | <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If <code class="docutils literal notranslate"><span class="pre">show==False</span></code> a <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.10.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a> or a list of it.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>This function behaves very similarly to other embedding plots like
+<a class="reference internal" href="scanpy.pl.umap.html#scanpy.pl.umap" title="scanpy.pl.umap"><code class="xref py py-func docutils literal notranslate"><span class="pre">umap()</span></code></a></p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">visium_sge</span><span class="p">(</span><span class="s2">&quot;Targeted_Visium_Human_Glioblastoma_Pan_Cancer&quot;</span><span class="p">)</span>
+<span class="go">FutureWarning: Use `squidpy.datasets.visium` instead.</span>
+<span class="go">    adata = sc.datasets.visium_sge(&quot;Targeted_Visium_Human_Glioblastoma_Pan_Cancer&quot;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">calculate_qc_metrics</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spatial</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;log1p_n_genes_by_counts&quot;</span><span class="p">)</span>
+<span class="go">FutureWarning: Use `squidpy.pl.spatial_scatter` instead.</span>
+<span class="go">    sc.pl.spatial(adata, color=&quot;log1p_n_genes_by_counts&quot;)</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../../generated/scanpy.datasets.visium_sge.html#scanpy.datasets.visium_sge" title="scanpy.datasets.visium_sge"><code class="xref py py-func docutils literal notranslate"><span class="pre">scanpy.datasets.visium_sge()</span></code></a></dt><dd><p>Example visium data.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="scanpy.pl.draw_graph.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">scanpy.pl.draw_graph</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scanpy.pl.embedding.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">scanpy.pl.embedding</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scanpy.pl.spatial"><code class="docutils literal notranslate"><span class="pre">spatial()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Scanpy development team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, scverse.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/api/generated/scanpy.pl.spatial.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:52:28 GMT -->
+</html>

@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/tutorials/experimental/dask.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:49:42 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Using dask with Scanpy" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="dask.html" />
+<meta property="og:site_name" content="Scanpy" />
+<meta property="og:description" content="dask is a popular out-of-core, distributed array processing library that scanpy is beginning to support. Here we walk through a quick tutorial of using dask in a simple analysis task. This notebook..." />
+<meta property="og:image" content="../../_static/Scanpy_Logo_BrightFG.svg" />
+<meta property="og:image:alt" content="Scanpy" />
+<meta name="description" content="dask is a popular out-of-core, distributed array processing library that scanpy is beginning to support. Here we walk through a quick tutorial of using dask in a simple analysis task. This notebook..." />
+
+    <title>Using dask with Scanpy &#8212; scanpy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments4d59.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/scanpyd2ae.css?v=aeb9054f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton3129.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/katex-math2b1f.css?v=05624691" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min7991.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom798d.css?v=f42976a3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    
+    
+    <script src="../../_static/documentation_optionse617.js?v=e53b6a33"></script>
+    <script src="../../_static/doctools0367.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight5313.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min4664.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton7689.js?v=f281be69"></script>
+    <script defer="defer" src="../../_static/scripts/rtd-sphinx-searchca2f.js?v=2d20a6bd"></script>
+    <script src="../../_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script src="../../_static/katex.minf653.js?v=5cc8ed51"></script>
+    <script src="../../_static/auto-render.min0b72.js?v=af98beb9"></script>
+    <script src="../../_static/katex_autorenderer9f84.js?v=bebc588a"></script>
+    <script src="../../_static/design-tabs62df.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/experimental/dask';</script>
+    
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Usage Principles" href="../../usage-principles.html" />
+    <link rel="prev" title="How to preprocess UMI count data with analytic Pearson residuals" href="pearson_residuals.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="readthedocs-addons-api-version" content="1" />
+    
+
+  <script async type="text/javascript" src="https://scanpy.readthedocs.io/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="icb-scanpy" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/experimental/dask.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://scanpy.readthedocs.io/en/stable/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-light" alt="scanpy - Home"/>
+    <script>document.write(`<img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-dark" alt="scanpy - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../basics/index.html">Basics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../basics/clustering.html">Preprocessing and clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../basics/clustering-2017.html">Preprocessing and clustering 3k PBMCs (legacy workflow)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../basics/integrating-data-using-ingest.html">Integrating data using ingest and BBKNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../plotting/index.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../plotting/core.html">Core plotting functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../plotting/advanced.html">Customizing Scanpy plots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../trajectories/index.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../trajectories/paga-paul15.html">Trajectory inference for hematopoiesis in mouse</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Experimental</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pearson_residuals.html">How to preprocess UMI count data with analytic Pearson residuals</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Using <code class="docutils literal notranslate"><span class="pre">dask</span></code> with Scanpy</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage-principles.html">Usage Principles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../how-to/index.html">How to</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/cell-cycle.html">Cell-Cycle Scoring and Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/knn-transformers.html">Using other kNN libraries in Scanpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/plotting-with-marsilea.html">Plotting with Marsilea</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/preprocessing.html">Preprocessing: <code class="docutils literal notranslate"><span class="pre">pp</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.calculate_qc_metrics.html">scanpy.pp.calculate_qc_metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_cells.html">scanpy.pp.filter_cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes.html">scanpy.pp.filter_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.highly_variable_genes.html">scanpy.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.log1p.html">scanpy.pp.log1p</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_total.html">scanpy.pp.normalize_total</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.regress_out.html">scanpy.pp.regress_out</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.scale.html">scanpy.pp.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.sample.html">scanpy.pp.sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.downsample_counts.html">scanpy.pp.downsample_counts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_zheng17.html">scanpy.pp.recipe_zheng17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_weinreb17.html">scanpy.pp.recipe_weinreb17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_seurat.html">scanpy.pp.recipe_seurat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.combat.html">scanpy.pp.combat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.scrublet.html">scanpy.pp.scrublet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.scrublet_simulate_doublets.html">scanpy.pp.scrublet_simulate_doublets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.neighbors.html">scanpy.pp.neighbors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/tools.html">Tools: <code class="docutils literal notranslate"><span class="pre">tl</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.tsne.html">scanpy.tl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.umap.html">scanpy.tl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.draw_graph.html">scanpy.tl.draw_graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.diffmap.html">scanpy.tl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.embedding_density.html">scanpy.tl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.leiden.html">scanpy.tl.leiden</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dendrogram.html">scanpy.tl.dendrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dpt.html">scanpy.tl.dpt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.paga.html">scanpy.tl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.ingest.html">scanpy.tl.ingest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.rank_genes_groups.html">scanpy.tl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.filter_rank_genes_groups.html">scanpy.tl.filter_rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.marker_gene_overlap.html">scanpy.tl.marker_gene_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes.html">scanpy.tl.score_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes_cell_cycle.html">scanpy.tl.score_genes_cell_cycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.sim.html">scanpy.tl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/plotting.html">Plotting: <code class="docutils literal notranslate"><span class="pre">pl</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.scatter.html">scanpy.pl.scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.heatmap.html">scanpy.pl.heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dotplot.html">scanpy.pl.dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.tracksplot.html">scanpy.pl.tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.violin.html">scanpy.pl.violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.stacked_violin.html">scanpy.pl.stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.matrixplot.html">scanpy.pl.matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.clustermap.html">scanpy.pl.clustermap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.ranking.html">scanpy.pl.ranking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dendrogram.html">scanpy.pl.dendrogram</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.html">scanpy.pl.DotPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLORMAP.html">scanpy.pl.DotPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLOR_ON.html">scanpy.pl.DotPlot.DEFAULT_COLOR_ON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_MAX.html">scanpy.pl.DotPlot.DEFAULT_DOT_MAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_MIN.html">scanpy.pl.DotPlot.DEFAULT_DOT_MIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH.html">scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT.html">scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.legend.html">scanpy.pl.DotPlot.legend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.style.html">scanpy.pl.DotPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.html">scanpy.pl.MatrixPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_COLORMAP.html">scanpy.pl.MatrixPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.style.html">scanpy.pl.MatrixPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.html">scanpy.pl.StackedViolin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_COLORMAP.html">scanpy.pl.StackedViolin.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_CUT.html">scanpy.pl.StackedViolin.DEFAULT_CUT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM.html">scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_INNER.html">scanpy.pl.StackedViolin.DEFAULT_INNER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_JITTER.html">scanpy.pl.StackedViolin.DEFAULT_JITTER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE.html">scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH.html">scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE.html">scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX.html">scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT.html">scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_YLIM.html">scanpy.pl.StackedViolin.DEFAULT_YLIM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.style.html">scanpy.pl.StackedViolin.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.highest_expr_genes.html">scanpy.pl.highest_expr_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.highly_variable_genes.html">scanpy.pl.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.scrublet_score_distribution.html">scanpy.pl.scrublet_score_distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca.html">scanpy.pl.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_loadings.html">scanpy.pl.pca_loadings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_variance_ratio.html">scanpy.pl.pca_variance_ratio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_overview.html">scanpy.pl.pca_overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.tsne.html">scanpy.pl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.umap.html">scanpy.pl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.diffmap.html">scanpy.pl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.draw_graph.html">scanpy.pl.draw_graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.spatial.html">scanpy.pl.spatial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.embedding.html">scanpy.pl.embedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.embedding_density.html">scanpy.pl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.dpt_groups_pseudotime.html">scanpy.pl.dpt_groups_pseudotime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.dpt_timeseries.html">scanpy.pl.dpt_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga.html">scanpy.pl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga_path.html">scanpy.pl.paga_path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga_compare.html">scanpy.pl.paga_compare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.correlation_matrix.html">scanpy.pl.correlation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups.html">scanpy.pl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_violin.html">scanpy.pl.rank_genes_groups_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_stacked_violin.html">scanpy.pl.rank_genes_groups_stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_heatmap.html">scanpy.pl.rank_genes_groups_heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_dotplot.html">scanpy.pl.rank_genes_groups_dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_matrixplot.html">scanpy.pl.rank_genes_groups_matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_tracksplot.html">scanpy.pl.rank_genes_groups_tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.sim.html">scanpy.pl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/io.html">Reading and Writing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.write.html">scanpy.write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read.html">scanpy.read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_h5.html">scanpy.read_10x_h5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_mtx.html">scanpy.read_10x_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_visium.html">scanpy.read_visium</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_h5ad.html">scanpy.read_h5ad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_csv.html">scanpy.read_csv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_excel.html">scanpy.read_excel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_hdf.html">scanpy.read_hdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_loom.html">scanpy.read_loom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_mtx.html">scanpy.read_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_text.html">scanpy.read_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_umi_tools.html">scanpy.read_umi_tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/get.html">Get object from <code class="docutils literal notranslate"><span class="pre">AnnData</span></code>: <code class="docutils literal notranslate"><span class="pre">get</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.obs_df.html">scanpy.get.obs_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.var_df.html">scanpy.get.var_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.rank_genes_groups_df.html">scanpy.get.rank_genes_groups_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.aggregate.html">scanpy.get.aggregate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/queries.html">Queries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.biomart_annotations.html">scanpy.queries.biomart_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.gene_coordinates.html">scanpy.queries.gene_coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.mitochondrial_genes.html">scanpy.queries.mitochondrial_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.enrich.html">scanpy.queries.enrich</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/metrics.html">Metrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.modularity.html">scanpy.metrics.modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.confusion_matrix.html">scanpy.metrics.confusion_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.gearys_c.html">scanpy.metrics.gearys_c</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.morans_i.html">scanpy.metrics.morans_i</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/experimental.html">Experimental</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals.html">scanpy.experimental.pp.normalize_pearson_residuals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals_pca.html">scanpy.experimental.pp.normalize_pearson_residuals_pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.highly_variable_genes.html">scanpy.experimental.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.recipe_pearson_residuals.html">scanpy.experimental.pp.recipe_pearson_residuals</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/classes.html">Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Neighbors.html">scanpy.Neighbors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.connectivities.html">scanpy.Neighbors.connectivities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances.html">scanpy.Neighbors.distances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances_dpt.html">scanpy.Neighbors.distances_dpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_basis.html">scanpy.Neighbors.eigen_basis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_values.html">scanpy.Neighbors.eigen_values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.rp_forest.html">scanpy.Neighbors.rp_forest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions.html">scanpy.Neighbors.transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions_sym.html">scanpy.Neighbors.transitions_sym</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_eigen.html">scanpy.Neighbors.compute_eigen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_neighbors.html">scanpy.Neighbors.compute_neighbors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_transitions.html">scanpy.Neighbors.compute_transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.to_igraph.html">scanpy.Neighbors.to_igraph</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/settings.html">Settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.set_figure_params.html">scanpy.set_figure_params</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.settings.html">scanpy.settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.N_PCS.html">scanpy.settings.N_PCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autosave.html">scanpy.settings.autosave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autoshow.html">scanpy.settings.autoshow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cache_compression.html">scanpy.settings.cache_compression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cachedir.html">scanpy.settings.cachedir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.categories_to_ignore.html">scanpy.settings.categories_to_ignore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.datasetdir.html">scanpy.settings.datasetdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.figdir.html">scanpy.settings.figdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_data.html">scanpy.settings.file_format_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_figs.html">scanpy.settings.file_format_figs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logfile.html">scanpy.settings.logfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logpath.html">scanpy.settings.logpath</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.max_memory.html">scanpy.settings.max_memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.n_jobs.html">scanpy.settings.n_jobs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.plot_suffix.html">scanpy.settings.plot_suffix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.verbosity.html">scanpy.settings.verbosity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.writedir.html">scanpy.settings.writedir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Verbosity.html">scanpy.Verbosity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.level.html">scanpy.Verbosity.level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.error.html">scanpy.Verbosity.error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.warning.html">scanpy.Verbosity.warning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.info.html">scanpy.Verbosity.info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.hint.html">scanpy.Verbosity.hint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.debug.html">scanpy.Verbosity.debug</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.override.html">scanpy.Verbosity.override</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_header.html">scanpy.logging.print_header</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.blobs.html">scanpy.datasets.blobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.ebi_expression_atlas.html">scanpy.datasets.ebi_expression_atlas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.krumsiek11.html">scanpy.datasets.krumsiek11</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.moignard15.html">scanpy.datasets.moignard15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k.html">scanpy.datasets.pbmc3k</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k_processed.html">scanpy.datasets.pbmc3k_processed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc68k_reduced.html">scanpy.datasets.pbmc68k_reduced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.paul15.html">scanpy.datasets.paul15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.toggleswitch.html">scanpy.datasets.toggleswitch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.visium_sge.html">scanpy.datasets.visium_sge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/deprecated.html">Deprecated functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes_dispersion.html">scanpy.pp.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_per_cell.html">scanpy.pp.normalize_per_cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.subsample.html">scanpy.pp.subsample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.filter_genes_dispersion.html">scanpy.pl.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.louvain.html">scanpy.tl.louvain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_versions.html">scanpy.logging.print_versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../external/index.html">External API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/preprocessing.html">Preprocessing: PP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.bbknn.html">scanpy.external.pp.bbknn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.harmony_integrate.html">scanpy.external.pp.harmony_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.mnn_correct.html">scanpy.external.pp.mnn_correct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.scanorama_integrate.html">scanpy.external.pp.scanorama_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.hashsolo.html">scanpy.external.pp.hashsolo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.dca.html">scanpy.external.pp.dca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.magic.html">scanpy.external.pp.magic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/tools.html">Tools: TL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phate.html">scanpy.external.tl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.trimap.html">scanpy.external.tl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sam.html">scanpy.external.tl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phenograph.html">scanpy.external.tl.phenograph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.harmony_timeseries.html">scanpy.external.tl.harmony_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.wishbone.html">scanpy.external.tl.wishbone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir_results.html">scanpy.external.tl.palantir_results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sandbag.html">scanpy.external.tl.sandbag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.cyclone.html">scanpy.external.tl.cyclone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/plotting.html">Plotting: PL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.phate.html">scanpy.external.pl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.trimap.html">scanpy.external.pl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.sam.html">scanpy.external.pl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.wishbone_marker_trajectory.html">scanpy.external.pl.wishbone_marker_trajectory</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/exporting.html">Exporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.spring_project.html">scanpy.external.exporting.spring_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.cellbrowser.html">scanpy.external.exporting.cellbrowser</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ecosystem.html">Ecosystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-notes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community.html">Community</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../news.html">News</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../dev/index.html">Contributing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/code.html">Contributing code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/getting-set-up.html">Getting set up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/testing.html">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/documentation.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/ci.html">CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/versioning.html">Versioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/release.html">Making a release</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/scverse/scanpy" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutorials/experimental/dask.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Using dask with Scanpy</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="using-dask-with-scanpy">
+<h1>Using <code class="docutils literal notranslate"><span class="pre">dask</span></code> with Scanpy<a class="headerlink" href="#using-dask-with-scanpy" title="Link to this heading">#</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>🔪 <strong>Beware sharp edges!</strong> 🔪</p>
+<p><code class="docutils literal notranslate"><span class="pre">dask</span></code> support in <code class="docutils literal notranslate"><span class="pre">scanpy</span></code> is new and highly experimental!</p>
+<p>Many functions in <code class="docutils literal notranslate"><span class="pre">scanpy</span></code> <strong>do not</strong> support <code class="docutils literal notranslate"><span class="pre">dask</span></code> and may exhibit unexpected behaviour if dask arrays are passed to them. Stick to what’s outlined in this tutorial and you should be fine!</p>
+<p>Please report any issues you run into over on the issue tracker.</p>
+</div>
+<p><a class="reference external" href="https://www.dask.org/"><code class="docutils literal notranslate"><span class="pre">dask</span></code></a> is a popular out-of-core, distributed array processing library that scanpy is beginning to support. Here we walk through a quick tutorial of using <code class="docutils literal notranslate"><span class="pre">dask</span></code> in a simple analysis task.</p>
+<p>This notebook relies on optional dependencies in dask, <code class="docutils literal notranslate"><span class="pre">sklearn-ann</span></code> and <code class="docutils literal notranslate"><span class="pre">annoy</span></code>. Install them with:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;anndata[dask]&quot;</span><span class="w"> </span><span class="s2">&quot;scanpy[dask,leiden]&quot;</span><span class="w"> </span><span class="s2">&quot;dask[distributed,diagnostics]&quot;</span><span class="w"> </span>sklearn-ann<span class="w"> </span>annoy
+</pre></div>
+</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">scanpy[dask]</span></code> means to install scanpy together with <code class="docutils literal notranslate"><span class="pre">dask[array]</span></code>, but will also always make sure that a compatible dask version is selected)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask.distributed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+
+
+<span class="n">sc</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">print_header</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "3999657a858d48f883dfbfc84cda6236", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<p>Here, we’ll be working with a moderately large dataset of 1.4 million cells taken from: <a class="reference external" href="https://cellxgene.cziscience.com/collections/0a839c4b-10d0-4d64-9272-684c49a2c8ba">COVID-19 immune features revealed by a large-scale single-cell transcriptome atlas</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cell_atlas_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+    <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
+        <span class="s2">&quot;https://datasets.cellxgene.cziscience.com/82eac9c1-485f-4e21-ab21-8510823d4f6e.h5ad&quot;</span><span class="p">,</span>
+        <span class="n">known_hash</span><span class="o">=</span><span class="s2">&quot;sha256:0b24babfb34b4af87a76806039afa3513c2c04c9045e2a9fb31a6e9350b1fabe&quot;</span><span class="p">,</span>
+        <span class="n">fname</span><span class="o">=</span><span class="s2">&quot;cell_atlas.h5ad&quot;</span><span class="p">,</span>
+        <span class="n">path</span><span class="o">=</span><span class="s2">&quot;data&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For more information on using distributed computing via <code class="docutils literal notranslate"><span class="pre">dask</span></code>, please see their <a class="reference external" href="https://docs.dask.org/en/stable/deploying-python.html">documentation</a>. In short, one needs to define both a cluster and a client to have some degree of control over the compute resources dask will use. It’s very likely you will have to tune the number of workers and amount of memory per worker along with your chunk sizes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">LocalCluster</span><span class="p">(</span><span class="n">n_workers</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In this notebook we will be demonstrating some computations in scanpy that use <code class="docutils literal notranslate"><span class="pre">scipy.sparse</span></code> classes within each dask chunk. Be aware that this is currently poorly supported by <code class="docutils literal notranslate"><span class="pre">dask</span></code>, and that if you want to interact with the <code class="docutils literal notranslate"><span class="pre">dask</span></code> arrays in any way other than though the <code class="docutils literal notranslate"><span class="pre">anndata</span></code> and <code class="docutils literal notranslate"><span class="pre">scanpy</span></code> libraries you will likely need to densify each chunk.</p>
+<p>All operations in <code class="docutils literal notranslate"><span class="pre">scanpy</span></code> and <code class="docutils literal notranslate"><span class="pre">anndata</span></code> that work with sparse chunks also work with dense chunks.</p>
+<p>The advantage of using sparse chunks are:</p>
+<ul class="simple">
+<li><p>The ability to work with fewer, larger chunks</p></li>
+<li><p>Accelerated computations per chunk (e.g. don’t need to <code class="docutils literal notranslate"><span class="pre">sum</span></code> all those extra zeros)</p></li>
+</ul>
+<p>You can convert from <code class="docutils literal notranslate"><span class="pre">sparse</span></code> to <code class="docutils literal notranslate"><span class="pre">dense</span></code> chunks via:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">map_blocks</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">toarray</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">meta</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([]))</span>
+</pre></div>
+</div>
+<p>And in reverse:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">map_blocks</span><span class="p">(</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that you will likely have to work with smaller chunks when doing this, via a rechunking operation. We suggest using a factor of the larger chunk size to achieve the most efficient rechunking.</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SPARSE_CHUNK_SIZE</span> <span class="o">=</span> <span class="mi">100_000</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Dask provides extensive tooling for monitoring your computation. You can access that via the dashboard started when using any of their distributed clusters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">client</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+    <div style="width: 24px; height: 24px; background-color: #e1e1e1; border: 3px solid #9D9D9D; border-radius: 5px; position: absolute;"> </div>
+    <div style="margin-left: 48px;">
+        <h3 style="margin-bottom: 0px;">Client</h3>
+        <p style="color: #9D9D9D; margin-bottom: 0px;">Client-dd1a682c-6c7f-11f0-979d-95f6366ae0fa</p>
+        <table style="width: 100%; text-align: left;">
+
+        <tr>
+        
+            <td style="text-align: left;"><strong>Connection method:</strong> Cluster object</td>
+            <td style="text-align: left;"><strong>Cluster type:</strong> distributed.LocalCluster</td>
+        
+        </tr>
+
+        
+            <tr>
+                <td style="text-align: left;">
+                    <strong>Dashboard: </strong> <a href="http://127.0.0.1:43531/status" target="_blank">http://127.0.0.1:43531/status</a>
+                </td>
+                <td style="text-align: left;"></td>
+            </tr>
+        
+
+        </table>
+
+        
+
+        
+            <details>
+            <summary style="margin-bottom: 20px;"><h3 style="display: inline;">Cluster Info</h3></summary>
+            <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-mod-trusted jp-OutputArea-output">
+    <div style="width: 24px; height: 24px; background-color: #e1e1e1; border: 3px solid #9D9D9D; border-radius: 5px; position: absolute;">
+    </div>
+    <div style="margin-left: 48px;">
+        <h3 style="margin-bottom: 0px; margin-top: 0px;">LocalCluster</h3>
+        <p style="color: #9D9D9D; margin-bottom: 0px;">2504ead7</p>
+        <table style="width: 100%; text-align: left;">
+            <tr>
+                <td style="text-align: left;">
+                    <strong>Dashboard:</strong> <a href="http://127.0.0.1:43531/status" target="_blank">http://127.0.0.1:43531/status</a>
+                </td>
+                <td style="text-align: left;">
+                    <strong>Workers:</strong> 3
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left;">
+                    <strong>Total threads:</strong> 18
+                </td>
+                <td style="text-align: left;">
+                    <strong>Total memory:</strong> 62.79 GiB
+                </td>
+            </tr>
+            
+            <tr>
+    <td style="text-align: left;"><strong>Status:</strong> running</td>
+    <td style="text-align: left;"><strong>Using processes:</strong> True</td>
+</tr>
+
+            
+        </table>
+
+        <details>
+            <summary style="margin-bottom: 20px;">
+                <h3 style="display: inline;">Scheduler Info</h3>
+            </summary>
+
+            <div style="">
+    <div>
+        <div style="width: 24px; height: 24px; background-color: #FFF7E5; border: 3px solid #FF6132; border-radius: 5px; position: absolute;"> </div>
+        <div style="margin-left: 48px;">
+            <h3 style="margin-bottom: 0px;">Scheduler</h3>
+            <p style="color: #9D9D9D; margin-bottom: 0px;">Scheduler-2c72d7c3-d2f2-4c49-b175-d01048567e07</p>
+            <table style="width: 100%; text-align: left;">
+                <tr>
+                    <td style="text-align: left;">
+                        <strong>Comm:</strong> tcp://127.0.0.1:36637
+                    </td>
+                    <td style="text-align: left;">
+                        <strong>Workers:</strong> 3
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">
+                        <strong>Dashboard:</strong> <a href="http://127.0.0.1:43531/status" target="_blank">http://127.0.0.1:43531/status</a>
+                    </td>
+                    <td style="text-align: left;">
+                        <strong>Total threads:</strong> 18
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;">
+                        <strong>Started:</strong> Just now
+                    </td>
+                    <td style="text-align: left;">
+                        <strong>Total memory:</strong> 62.79 GiB
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <details style="margin-left: 48px;">
+        <summary style="margin-bottom: 20px;">
+            <h3 style="display: inline;">Workers</h3>
+        </summary>
+
+        
+        <div style="margin-bottom: 20px;">
+            <div style="width: 24px; height: 24px; background-color: #DBF5FF; border: 3px solid #4CC9FF; border-radius: 5px; position: absolute;"> </div>
+            <div style="margin-left: 48px;">
+            <details>
+                <summary>
+                    <h4 style="margin-bottom: 0px; display: inline;">Worker: 0</h4>
+                </summary>
+                <table style="width: 100%; text-align: left;">
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Comm: </strong> tcp://127.0.0.1:42427
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Total threads: </strong> 6
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Dashboard: </strong> <a href="http://127.0.0.1:37035/status" target="_blank">http://127.0.0.1:37035/status</a>
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Memory: </strong> 20.93 GiB
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Nanny: </strong> tcp://127.0.0.1:43817
+                        </td>
+                        <td style="text-align: left;"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: left;">
+                            <strong>Local directory: </strong> /mnt/volume/tmp/dask-scratch-space/worker-3kn90gqx
+                        </td>
+                    </tr>
+
+                    
+
+                    
+
+                </table>
+            </details>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <div style="width: 24px; height: 24px; background-color: #DBF5FF; border: 3px solid #4CC9FF; border-radius: 5px; position: absolute;"> </div>
+            <div style="margin-left: 48px;">
+            <details>
+                <summary>
+                    <h4 style="margin-bottom: 0px; display: inline;">Worker: 1</h4>
+                </summary>
+                <table style="width: 100%; text-align: left;">
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Comm: </strong> tcp://127.0.0.1:38739
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Total threads: </strong> 6
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Dashboard: </strong> <a href="http://127.0.0.1:37541/status" target="_blank">http://127.0.0.1:37541/status</a>
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Memory: </strong> 20.93 GiB
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Nanny: </strong> tcp://127.0.0.1:37117
+                        </td>
+                        <td style="text-align: left;"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: left;">
+                            <strong>Local directory: </strong> /mnt/volume/tmp/dask-scratch-space/worker-lmafs1m9
+                        </td>
+                    </tr>
+
+                    
+
+                    
+
+                </table>
+            </details>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <div style="width: 24px; height: 24px; background-color: #DBF5FF; border: 3px solid #4CC9FF; border-radius: 5px; position: absolute;"> </div>
+            <div style="margin-left: 48px;">
+            <details>
+                <summary>
+                    <h4 style="margin-bottom: 0px; display: inline;">Worker: 2</h4>
+                </summary>
+                <table style="width: 100%; text-align: left;">
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Comm: </strong> tcp://127.0.0.1:44999
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Total threads: </strong> 6
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Dashboard: </strong> <a href="http://127.0.0.1:46165/status" target="_blank">http://127.0.0.1:46165/status</a>
+                        </td>
+                        <td style="text-align: left;">
+                            <strong>Memory: </strong> 20.93 GiB
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong>Nanny: </strong> tcp://127.0.0.1:36781
+                        </td>
+                        <td style="text-align: left;"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: left;">
+                            <strong>Local directory: </strong> /mnt/volume/tmp/dask-scratch-space/worker-221nzh2z
+                        </td>
+                    </tr>
+
+                    
+
+                    
+
+                </table>
+            </details>
+            </div>
+        </div>
+        
+
+    </details>
+</div>
+
+        </details>
+    </div>
+</div>
+            </details>
+        
+
+    </div>
+</div></div></div>
+</div>
+<p>We’ll convert the <code class="docutils literal notranslate"><span class="pre">X</span></code> representation to <code class="docutils literal notranslate"><span class="pre">dask</span></code> using <code class="docutils literal notranslate"><span class="pre">anndata.experimental.read_elem_lazy</span></code>.</p>
+<p>The file we’ve retrieved from cellxgene has already been processed. Since this tutorial is demonstrating processing from counts, we’re just going to access the counts matrix and annotations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="k">with</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">cell_atlas_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">AnnData</span><span class="p">(</span>
+        <span class="n">obs</span><span class="o">=</span><span class="n">ad</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_elem</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;obs&quot;</span><span class="p">]),</span>
+        <span class="n">var</span><span class="o">=</span><span class="n">ad</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_elem</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;var&quot;</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">experimental</span><span class="o">.</span><span class="n">read_elem_lazy</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;raw/X&quot;</span><span class="p">],</span> <span class="n">chunks</span><span class="o">=</span><span class="p">(</span><span class="n">SPARSE_CHUNK_SIZE</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 2.34 s, sys: 180 ms, total: 2.52 s
+Wall time: 2.48 s
+</pre></div>
+</div>
+</div>
+</div>
+<p>We’ve optimized a number of scanpy functions to be completely lazy. That means it will look like nothing is computed when you call an operation on a dask array, but only later when you hit compute.</p>
+<p>In some cases it’s currently unavoidable to skip all computation, and these cases will kick off compute for all the delayed operations immediately.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">adata</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">&quot;counts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># Making sure we keep access to the raw counts</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 12.7 ms, sys: 59 μs, total: 12.8 ms
+Wall time: 12.2 ms
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 1.09 ms, sys: 0 ns, total: 1.09 ms
+Wall time: 1.09 ms
+</pre></div>
+</div>
+</div>
+</div>
+<p>Highly variable genes needs to add entries into <code class="docutils literal notranslate"><span class="pre">obs</span></code>, which currently does not support lazy column. So computation will occur immediately on call.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">highly_variable_genes</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 1.27 s, sys: 341 ms, total: 1.61 s
+Wall time: 43.5 s
+</pre></div>
+</div>
+</div>
+</div>
+<p>Scanpy 1.11+ supports computing PCA on <code class="docutils literal notranslate"><span class="pre">dask</span></code> arrays with sparse chunks.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 7.58 s, sys: 441 ms, total: 8.02 s
+Wall time: 53.1 s
+</pre></div>
+</div>
+</div>
+</div>
+<p>While most of the PCA computation runs immediately, the last step (computing the observation loadings) is lazy, so must be triggered manually to avoid recomputation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">&quot;X_pca&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obsm</span><span class="p">[</span><span class="s2">&quot;X_pca&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 952 ms, sys: 497 ms, total: 1.45 s
+Wall time: 39.4 s
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AnnData object with n_obs × n_vars = 1462702 × 27714
+    obs: &#39;celltype&#39;, &#39;majorType&#39;, &#39;City&#39;, &#39;sampleID&#39;, &#39;donor_id&#39;, &#39;Sample type&#39;, &#39;CoVID-19 severity&#39;, &#39;Sample time&#39;, &#39;Sampling day (Days after symptom onset)&#39;, &#39;BCR single cell sequencing&#39;, &#39;TCR single cell sequencing&#39;, &#39;Outcome&#39;, &#39;Comorbidities&#39;, &#39;COVID-19-related medication and anti-microbials&#39;, &#39;Leukocytes [G over L]&#39;, &#39;Neutrophils [G over L]&#39;, &#39;Lymphocytes [G over L]&#39;, &#39;Unpublished&#39;, &#39;disease_ontology_term_id&#39;, &#39;cell_type_ontology_term_id&#39;, &#39;tissue_ontology_term_id&#39;, &#39;development_stage_ontology_term_id&#39;, &#39;self_reported_ethnicity_ontology_term_id&#39;, &#39;assay_ontology_term_id&#39;, &#39;sex_ontology_term_id&#39;, &#39;is_primary_data&#39;, &#39;organism_ontology_term_id&#39;, &#39;suspension_type&#39;, &#39;tissue_type&#39;, &#39;cell_type&#39;, &#39;assay&#39;, &#39;disease&#39;, &#39;organism&#39;, &#39;sex&#39;, &#39;tissue&#39;, &#39;self_reported_ethnicity&#39;, &#39;development_stage&#39;, &#39;observation_joinid&#39;
+    var: &#39;feature_is_filtered&#39;, &#39;feature_name&#39;, &#39;feature_reference&#39;, &#39;feature_biotype&#39;, &#39;feature_length&#39;, &#39;highly_variable&#39;, &#39;means&#39;, &#39;dispersions&#39;, &#39;dispersions_norm&#39;
+    uns: &#39;log1p&#39;, &#39;hvg&#39;, &#39;pca&#39;
+    obsm: &#39;X_pca&#39;
+    varm: &#39;PCs&#39;
+    layers: &#39;counts&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now that we’ve computed our PCA let’s take a look at it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;majorType&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7280e7628c2d51572ba50bdeb1600d6b8579ff7c9fab4536e4a730b1904a789a.png" src="../../_images/7280e7628c2d51572ba50bdeb1600d6b8579ff7c9fab4536e4a730b1904a789a.png" />
+</div>
+</div>
+<p>Further support for <code class="docutils literal notranslate"><span class="pre">dask</span></code> is a work in progress. However, many operations past this point can work with the dimensionality reduction directly in memory. With scanpy <code class="docutils literal notranslate"><span class="pre">1.10</span></code> many of these operations can be accelerated to make working with large datasets significantly easier. For example:</p>
+<ul class="simple">
+<li><p>Using alternative KNN backends for faster neighbor calculation <a class="reference internal" href="../../how-to/knn-transformers.html"><span class="doc">Using other kNN libraries in Scanpy</span></a></p></li>
+<li><p>Using the <code class="docutils literal notranslate"><span class="pre">igraph</span></code> backend for clustering</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn_ann.kneighbors.annoy</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnnoyTransformer</span>
+
+
+<span class="n">transformer</span> <span class="o">=</span> <span class="n">AnnoyTransformer</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">transformer</span><span class="o">=</span><span class="n">transformer</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 1min 39s, sys: 2.33 s, total: 1min 41s
+Wall time: 1min 18s
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">tl</span><span class="o">.</span><span class="n">leiden</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">&quot;igraph&quot;</span><span class="p">,</span> <span class="n">n_iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 2min 14s, sys: 4 s, total: 2min 18s
+Wall time: 2min 17s
+</pre></div>
+</div>
+</div>
+</div>
+<p>UMAP computation can still be rather slow, taking longer than the rest of this notebook combined:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">tl</span><span class="o">.</span><span class="n">umap</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">umap</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;leiden&quot;</span><span class="p">,</span> <span class="s2">&quot;majorType&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7892b8f497b868bf4353f873b5762e96e73c1fa06356dbf9e971f51c5e41aa37.png" src="../../_images/7892b8f497b868bf4353f873b5762e96e73c1fa06356dbf9e971f51c5e41aa37.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 2h 37min 54s, sys: 27 s, total: 2h 38min 21s
+Wall time: 30min 46s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pearson_residuals.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How to preprocess UMI count data with analytic Pearson residuals</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../usage-principles.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Usage Principles</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Scanpy development team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, scverse.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/tutorials/experimental/dask.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:49:45 GMT -->
+</html>

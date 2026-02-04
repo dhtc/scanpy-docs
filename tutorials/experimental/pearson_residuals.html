@@ -1,0 +1,1460 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/tutorials/experimental/pearson_residuals.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:49:34 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="How to preprocess UMI count data with analytic Pearson residuals" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="pearson_residuals.html" />
+<meta property="og:site_name" content="Scanpy" />
+<meta property="og:description" content="With version 1.9, scanpy introduces new preprocessing functions based on Pearson residuals into the experimental.pp module. These functions implement the core steps of the preprocessing described a..." />
+<meta property="og:image" content="../../_static/Scanpy_Logo_BrightFG.svg" />
+<meta property="og:image:alt" content="Scanpy" />
+<meta name="description" content="With version 1.9, scanpy introduces new preprocessing functions based on Pearson residuals into the experimental.pp module. These functions implement the core steps of the preprocessing described a..." />
+
+    <title>How to preprocess UMI count data with analytic Pearson residuals &#8212; scanpy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments4d59.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/scanpyd2ae.css?v=aeb9054f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton3129.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/katex-math2b1f.css?v=05624691" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min7991.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom798d.css?v=f42976a3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    
+    
+    <script src="../../_static/documentation_optionse617.js?v=e53b6a33"></script>
+    <script src="../../_static/doctools0367.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight5313.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min4664.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton7689.js?v=f281be69"></script>
+    <script defer="defer" src="../../_static/scripts/rtd-sphinx-searchca2f.js?v=2d20a6bd"></script>
+    <script src="../../_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script src="../../_static/katex.minf653.js?v=5cc8ed51"></script>
+    <script src="../../_static/auto-render.min0b72.js?v=af98beb9"></script>
+    <script src="../../_static/katex_autorenderer9f84.js?v=bebc588a"></script>
+    <script src="../../_static/design-tabs62df.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/experimental/pearson_residuals';</script>
+    
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Using dask with Scanpy" href="dask.html" />
+    <link rel="prev" title="Experimental" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="readthedocs-addons-api-version" content="1" />
+    
+
+  <script async type="text/javascript" src="https://scanpy.readthedocs.io/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="icb-scanpy" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/tutorials/experimental/pearson_residuals.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://scanpy.readthedocs.io/en/stable/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-light" alt="scanpy - Home"/>
+    <script>document.write(`<img src="../../_static/Scanpy_Logo_BrightFG.svg" class="logo__image only-dark" alt="scanpy - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../basics/index.html">Basics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../basics/clustering.html">Preprocessing and clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../basics/clustering-2017.html">Preprocessing and clustering 3k PBMCs (legacy workflow)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../basics/integrating-data-using-ingest.html">Integrating data using ingest and BBKNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../plotting/index.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../plotting/core.html">Core plotting functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../plotting/advanced.html">Customizing Scanpy plots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../trajectories/index.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../trajectories/paga-paul15.html">Trajectory inference for hematopoiesis in mouse</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Experimental</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">How to preprocess UMI count data with analytic Pearson residuals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dask.html">Using <code class="docutils literal notranslate"><span class="pre">dask</span></code> with Scanpy</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage-principles.html">Usage Principles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../how-to/index.html">How to</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/cell-cycle.html">Cell-Cycle Scoring and Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/knn-transformers.html">Using other kNN libraries in Scanpy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how-to/plotting-with-marsilea.html">Plotting with Marsilea</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/preprocessing.html">Preprocessing: <code class="docutils literal notranslate"><span class="pre">pp</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.calculate_qc_metrics.html">scanpy.pp.calculate_qc_metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_cells.html">scanpy.pp.filter_cells</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes.html">scanpy.pp.filter_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.highly_variable_genes.html">scanpy.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.log1p.html">scanpy.pp.log1p</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_total.html">scanpy.pp.normalize_total</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.regress_out.html">scanpy.pp.regress_out</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.scale.html">scanpy.pp.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.sample.html">scanpy.pp.sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.downsample_counts.html">scanpy.pp.downsample_counts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_zheng17.html">scanpy.pp.recipe_zheng17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_weinreb17.html">scanpy.pp.recipe_weinreb17</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.recipe_seurat.html">scanpy.pp.recipe_seurat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.combat.html">scanpy.pp.combat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.scrublet.html">scanpy.pp.scrublet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.scrublet_simulate_doublets.html">scanpy.pp.scrublet_simulate_doublets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pp.neighbors.html">scanpy.pp.neighbors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/tools.html">Tools: <code class="docutils literal notranslate"><span class="pre">tl</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.pca.html">scanpy.pp.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.tsne.html">scanpy.tl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.umap.html">scanpy.tl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.draw_graph.html">scanpy.tl.draw_graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.diffmap.html">scanpy.tl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.embedding_density.html">scanpy.tl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.leiden.html">scanpy.tl.leiden</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dendrogram.html">scanpy.tl.dendrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.dpt.html">scanpy.tl.dpt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.paga.html">scanpy.tl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.ingest.html">scanpy.tl.ingest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.rank_genes_groups.html">scanpy.tl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.filter_rank_genes_groups.html">scanpy.tl.filter_rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.marker_gene_overlap.html">scanpy.tl.marker_gene_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes.html">scanpy.tl.score_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.score_genes_cell_cycle.html">scanpy.tl.score_genes_cell_cycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.sim.html">scanpy.tl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/plotting.html">Plotting: <code class="docutils literal notranslate"><span class="pre">pl</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.scatter.html">scanpy.pl.scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.heatmap.html">scanpy.pl.heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dotplot.html">scanpy.pl.dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.tracksplot.html">scanpy.pl.tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.violin.html">scanpy.pl.violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.stacked_violin.html">scanpy.pl.stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.matrixplot.html">scanpy.pl.matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.clustermap.html">scanpy.pl.clustermap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.ranking.html">scanpy.pl.ranking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.dendrogram.html">scanpy.pl.dendrogram</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.html">scanpy.pl.DotPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLORMAP.html">scanpy.pl.DotPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_COLOR_ON.html">scanpy.pl.DotPlot.DEFAULT_COLOR_ON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGECOLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW.html">scanpy.pl.DotPlot.DEFAULT_DOT_EDGELW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_MAX.html">scanpy.pl.DotPlot.DEFAULT_DOT_MAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_DOT_MIN.html">scanpy.pl.DotPlot.DEFAULT_DOT_MIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_LARGEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH.html">scanpy.pl.DotPlot.DEFAULT_LEGENDS_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.DotPlot.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.DotPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT.html">scanpy.pl.DotPlot.DEFAULT_SIZE_EXPONENT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE.html">scanpy.pl.DotPlot.DEFAULT_SIZE_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT.html">scanpy.pl.DotPlot.DEFAULT_SMALLEST_DOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.legend.html">scanpy.pl.DotPlot.legend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.DotPlot.style.html">scanpy.pl.DotPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.html">scanpy.pl.MatrixPlot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_COLORMAP.html">scanpy.pl.MatrixPlot.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.MatrixPlot.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_COLOR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW.html">scanpy.pl.MatrixPlot.DEFAULT_EDGE_LW</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX.html">scanpy.pl.MatrixPlot.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.MatrixPlot.style.html">scanpy.pl.MatrixPlot.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.html">scanpy.pl.StackedViolin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_COLORMAP.html">scanpy.pl.StackedViolin.DEFAULT_COLORMAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE.html">scanpy.pl.StackedViolin.DEFAULT_COLOR_LEGEND_TITLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_CUT.html">scanpy.pl.StackedViolin.DEFAULT_CUT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM.html">scanpy.pl.StackedViolin.DEFAULT_DENSITY_NORM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_INNER.html">scanpy.pl.StackedViolin.DEFAULT_INNER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_JITTER.html">scanpy.pl.StackedViolin.DEFAULT_JITTER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE.html">scanpy.pl.StackedViolin.DEFAULT_JITTER_SIZE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH.html">scanpy.pl.StackedViolin.DEFAULT_LINE_WIDTH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_X_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_YTICKLABELS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING.html">scanpy.pl.StackedViolin.DEFAULT_PLOT_Y_PADDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE.html">scanpy.pl.StackedViolin.DEFAULT_ROW_PALETTE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX.html">scanpy.pl.StackedViolin.DEFAULT_SAVE_PREFIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT.html">scanpy.pl.StackedViolin.DEFAULT_STRIPPLOT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.DEFAULT_YLIM.html">scanpy.pl.StackedViolin.DEFAULT_YLIM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/generated/classes/scanpy.pl.StackedViolin.style.html">scanpy.pl.StackedViolin.style</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.highest_expr_genes.html">scanpy.pl.highest_expr_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.highly_variable_genes.html">scanpy.pl.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.scrublet_score_distribution.html">scanpy.pl.scrublet_score_distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca.html">scanpy.pl.pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_loadings.html">scanpy.pl.pca_loadings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_variance_ratio.html">scanpy.pl.pca_variance_ratio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.pca_overview.html">scanpy.pl.pca_overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.tsne.html">scanpy.pl.tsne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.umap.html">scanpy.pl.umap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.diffmap.html">scanpy.pl.diffmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.draw_graph.html">scanpy.pl.draw_graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.spatial.html">scanpy.pl.spatial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.embedding.html">scanpy.pl.embedding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.embedding_density.html">scanpy.pl.embedding_density</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.dpt_groups_pseudotime.html">scanpy.pl.dpt_groups_pseudotime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.dpt_timeseries.html">scanpy.pl.dpt_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga.html">scanpy.pl.paga</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga_path.html">scanpy.pl.paga_path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.paga_compare.html">scanpy.pl.paga_compare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.correlation_matrix.html">scanpy.pl.correlation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups.html">scanpy.pl.rank_genes_groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_violin.html">scanpy.pl.rank_genes_groups_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_stacked_violin.html">scanpy.pl.rank_genes_groups_stacked_violin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_heatmap.html">scanpy.pl.rank_genes_groups_heatmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_dotplot.html">scanpy.pl.rank_genes_groups_dotplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_matrixplot.html">scanpy.pl.rank_genes_groups_matrixplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.rank_genes_groups_tracksplot.html">scanpy.pl.rank_genes_groups_tracksplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/generated/scanpy.pl.sim.html">scanpy.pl.sim</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/io.html">Reading and Writing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.write.html">scanpy.write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read.html">scanpy.read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_h5.html">scanpy.read_10x_h5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_10x_mtx.html">scanpy.read_10x_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_visium.html">scanpy.read_visium</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_h5ad.html">scanpy.read_h5ad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_csv.html">scanpy.read_csv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_excel.html">scanpy.read_excel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_hdf.html">scanpy.read_hdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_loom.html">scanpy.read_loom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_mtx.html">scanpy.read_mtx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_text.html">scanpy.read_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.read_umi_tools.html">scanpy.read_umi_tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/get.html">Get object from <code class="docutils literal notranslate"><span class="pre">AnnData</span></code>: <code class="docutils literal notranslate"><span class="pre">get</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.obs_df.html">scanpy.get.obs_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.var_df.html">scanpy.get.var_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.rank_genes_groups_df.html">scanpy.get.rank_genes_groups_df</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.get.aggregate.html">scanpy.get.aggregate</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/queries.html">Queries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.biomart_annotations.html">scanpy.queries.biomart_annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.gene_coordinates.html">scanpy.queries.gene_coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.mitochondrial_genes.html">scanpy.queries.mitochondrial_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.queries.enrich.html">scanpy.queries.enrich</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/metrics.html">Metrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.modularity.html">scanpy.metrics.modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.confusion_matrix.html">scanpy.metrics.confusion_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.gearys_c.html">scanpy.metrics.gearys_c</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.metrics.morans_i.html">scanpy.metrics.morans_i</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/experimental.html">Experimental</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals.html">scanpy.experimental.pp.normalize_pearson_residuals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.normalize_pearson_residuals_pca.html">scanpy.experimental.pp.normalize_pearson_residuals_pca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.highly_variable_genes.html">scanpy.experimental.pp.highly_variable_genes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.experimental.pp.recipe_pearson_residuals.html">scanpy.experimental.pp.recipe_pearson_residuals</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/classes.html">Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Neighbors.html">scanpy.Neighbors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.connectivities.html">scanpy.Neighbors.connectivities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances.html">scanpy.Neighbors.distances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.distances_dpt.html">scanpy.Neighbors.distances_dpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_basis.html">scanpy.Neighbors.eigen_basis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.eigen_values.html">scanpy.Neighbors.eigen_values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.rp_forest.html">scanpy.Neighbors.rp_forest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions.html">scanpy.Neighbors.transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.transitions_sym.html">scanpy.Neighbors.transitions_sym</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_eigen.html">scanpy.Neighbors.compute_eigen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_neighbors.html">scanpy.Neighbors.compute_neighbors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.compute_transitions.html">scanpy.Neighbors.compute_transitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Neighbors.to_igraph.html">scanpy.Neighbors.to_igraph</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/settings.html">Settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.set_figure_params.html">scanpy.set_figure_params</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.settings.html">scanpy.settings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.N_PCS.html">scanpy.settings.N_PCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autosave.html">scanpy.settings.autosave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.autoshow.html">scanpy.settings.autoshow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cache_compression.html">scanpy.settings.cache_compression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.cachedir.html">scanpy.settings.cachedir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.categories_to_ignore.html">scanpy.settings.categories_to_ignore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.datasetdir.html">scanpy.settings.datasetdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.figdir.html">scanpy.settings.figdir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_data.html">scanpy.settings.file_format_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.file_format_figs.html">scanpy.settings.file_format_figs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logfile.html">scanpy.settings.logfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.logpath.html">scanpy.settings.logpath</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.max_memory.html">scanpy.settings.max_memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.n_jobs.html">scanpy.settings.n_jobs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.plot_suffix.html">scanpy.settings.plot_suffix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.verbosity.html">scanpy.settings.verbosity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.settings.writedir.html">scanpy.settings.writedir</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../generated/scanpy.Verbosity.html">scanpy.Verbosity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.level.html">scanpy.Verbosity.level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.error.html">scanpy.Verbosity.error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.warning.html">scanpy.Verbosity.warning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.info.html">scanpy.Verbosity.info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.hint.html">scanpy.Verbosity.hint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.debug.html">scanpy.Verbosity.debug</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../generated/scanpy.Verbosity.override.html">scanpy.Verbosity.override</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_header.html">scanpy.logging.print_header</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.blobs.html">scanpy.datasets.blobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.ebi_expression_atlas.html">scanpy.datasets.ebi_expression_atlas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.krumsiek11.html">scanpy.datasets.krumsiek11</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.moignard15.html">scanpy.datasets.moignard15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k.html">scanpy.datasets.pbmc3k</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc3k_processed.html">scanpy.datasets.pbmc3k_processed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.pbmc68k_reduced.html">scanpy.datasets.pbmc68k_reduced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.paul15.html">scanpy.datasets.paul15</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.toggleswitch.html">scanpy.datasets.toggleswitch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.datasets.visium_sge.html">scanpy.datasets.visium_sge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/deprecated.html">Deprecated functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.filter_genes_dispersion.html">scanpy.pp.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.normalize_per_cell.html">scanpy.pp.normalize_per_cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pp.subsample.html">scanpy.pp.subsample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.pl.filter_genes_dispersion.html">scanpy.pl.filter_genes_dispersion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.tl.louvain.html">scanpy.tl.louvain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.logging.print_versions.html">scanpy.logging.print_versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../external/index.html">External API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/preprocessing.html">Preprocessing: PP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.bbknn.html">scanpy.external.pp.bbknn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.harmony_integrate.html">scanpy.external.pp.harmony_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.mnn_correct.html">scanpy.external.pp.mnn_correct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.scanorama_integrate.html">scanpy.external.pp.scanorama_integrate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.hashsolo.html">scanpy.external.pp.hashsolo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.dca.html">scanpy.external.pp.dca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pp.magic.html">scanpy.external.pp.magic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/tools.html">Tools: TL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phate.html">scanpy.external.tl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.trimap.html">scanpy.external.tl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sam.html">scanpy.external.tl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.phenograph.html">scanpy.external.tl.phenograph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.harmony_timeseries.html">scanpy.external.tl.harmony_timeseries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.wishbone.html">scanpy.external.tl.wishbone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir.html">scanpy.external.tl.palantir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.palantir_results.html">scanpy.external.tl.palantir_results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.sandbag.html">scanpy.external.tl.sandbag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../external/generated/scanpy.external.tl.cyclone.html">scanpy.external.tl.cyclone</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/plotting.html">Plotting: PL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.phate.html">scanpy.external.pl.phate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.trimap.html">scanpy.external.pl.trimap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.sam.html">scanpy.external.pl.sam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.pl.wishbone_marker_trajectory.html">scanpy.external.pl.wishbone_marker_trajectory</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../external/exporting.html">Exporting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.spring_project.html">scanpy.external.exporting.spring_project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/scanpy.external.exporting.cellbrowser.html">scanpy.external.exporting.cellbrowser</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ecosystem.html">Ecosystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-notes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community.html">Community</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../news.html">News</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../dev/index.html">Contributing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/code.html">Contributing code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/getting-set-up.html">Getting set up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/testing.html">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/documentation.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/ci.html">CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/versioning.html">Versioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dev/release.html">Making a release</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/scverse/scanpy" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutorials/experimental/pearson_residuals.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>How to preprocess UMI count data with analytic Pearson residuals</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparations">Preparations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-data">Download data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#load-data">Load data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perform-quality-control">Perform Quality control</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-filtering">Basic filtering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-quality-control-metrics">Compute quality control metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-quality-control-metrics">Plot quality control metrics</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-pearson-residuals-for-selection-of-highly-variable-genes">Use Pearson residuals for selection of highly variable genes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-2000-variable-genes-with-pearson-residuals">Compute 2000 variable genes with Pearson residuals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-gene-selection">Plot gene selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-gene-selection">Apply gene selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#print-resulting-adata-objects">Print resulting <code class="docutils literal notranslate"><span class="pre">adata</span></code> objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transforming-raw-counts-to-pearson-residuals">Transforming raw counts to Pearson residuals</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Preparations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-pearson-residuals">Compute Pearson residuals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-pca-and-t-sne">Compute PCA and t-SNE</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-neighborhood-graph-and-leiden-clustering">Compute Neighborhood graph and Leiden clustering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-leiden-clusters-on-tsne-and-pbmc-marker-genes">Plot Leiden clusters on tSNE and PBMC marker genes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-input-arguments">Optional input arguments</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overdispersion-parameter-theta">Overdispersion parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clipping-threshold-clip">Clipping threshold <code class="docutils literal notranslate"><span class="pre">clip</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chunksize-and-best-practice-to-obtain-pearson-residuals-for-large-datasets"><code class="docutils literal notranslate"><span class="pre">chunksize</span></code> and best practice to obtain Pearson residuals for large datasets</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions-for-pearson-residuals-preprocessing">Wrapper functions for Pearson residuals preprocessing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="how-to-preprocess-umi-count-data-with-analytic-pearson-residuals">
+<h1>How to preprocess UMI count data with analytic Pearson residuals<a class="headerlink" href="#how-to-preprocess-umi-count-data-with-analytic-pearson-residuals" title="Link to this heading">#</a></h1>
+<p>With version <code class="docutils literal notranslate"><span class="pre">1.9</span></code>, scanpy introduces new preprocessing functions based on Pearson residuals into the <code class="docutils literal notranslate"><span class="pre">experimental.pp</span></code> module.
+These functions implement the core steps of the preprocessing described and benchmarked in <span id="id1">Lause <em>et al.</em> [<a class="reference internal" href="../../references.html#id36" title="Jan Lause, Philipp Berens, and Dmitry Kobak. Analytic pearson residuals for normalization of single-cell rna-seq umi data. Genome Biology, sep 2021. URL: https://doi.org/10.1186/s13059-021-02451-7, doi:10.1186/s13059-021-02451-7.">2021</a>]</span>.</p>
+<p>In the first part, this tutorial introduces the new core functions by demonstrating their usage on two example datasets. In the second part, we briefly explain the optional arguments and their default settings. Finally, two wrapper functions that run the whole Pearson residual workflow at once are briefly discussed.</p>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading">#</a></h2>
+<p>In brief, Pearson residuals transform raw UMI counts into a representation where three aims are achieved:</p>
+<ul class="simple">
+<li><p>remove the technical variation that comes from differences in total counts between cells</p></li>
+<li><p>stabilize the mean-variance relationship across genes, i.e. ensure that biological signal from both low and high expression genes can contribute similarly to downstream processing</p></li>
+<li><p>genes that are homogenously expressed (like housekeeping genes) have small variance, while genes that are differentially expressed (like marker genes) have high variance</p></li>
+</ul>
+<p>Thus, computing Pearson residuals replace the common steps of explicitly normalizing by sequencing depth and log-transforming the data for variance stabilization.</p>
+<p>The analytic Pearson residuals presented here are similar to Seurat’s <code class="docutils literal notranslate"><span class="pre">scTransform</span></code> model <span id="id2">Hafemeister and Satija [<a class="reference internal" href="../../references.html#id20" title="Christoph Hafemeister and Rahul Satija. Normalization and variance stabilization of single-cell rna-seq data using regularized negative binomial regression. Genome Biology, dec 2019. URL: https://doi.org/10.1186/s13059-019-1874-1, doi:10.1186/s13059-019-1874-1.">2019</a>]</span>, but use a simplified model that allows an analytic solution.
+See <span id="id3">Lause <em>et al.</em> [<a class="reference internal" href="../../references.html#id36" title="Jan Lause, Philipp Berens, and Dmitry Kobak. Analytic pearson residuals for normalization of single-cell rna-seq umi data. Genome Biology, sep 2021. URL: https://doi.org/10.1186/s13059-021-02451-7, doi:10.1186/s13059-021-02451-7.">2021</a>]</span> for details.</p>
+<section id="preparations">
+<h3>Preparations<a class="headerlink" href="#preparations" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tarfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+
+
+<span class="n">sc</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">verbosity</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># verbosity: errors (0), warnings (1), info (2), hints (3)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">logging</span><span class="o">.</span><span class="n">print_header</span><span class="p">()</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">set_figure_params</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>scanpy==1.10.0rc2.dev6+g14555ba4 anndata==0.11.0.dev78+g64ab900 umap==0.5.5 numpy==1.26.3 scipy==1.11.4 pandas==2.2.0 scikit-learn==1.3.2 statsmodels==0.14.1 igraph==0.10.8 pynndescent==0.5.11
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="download-data">
+<h3>Download data<a class="headerlink" href="#download-data" title="Link to this heading">#</a></h3>
+<p>This tutorial uses two 10X datasets that are processed in parallel:</p>
+<ul class="simple">
+<li><p>the <a class="reference external" href="https://support.10xgenomics.com/single-cell-gene-expression/datasets/1.1.0/pbmc3k">3k PBMC (v1 chemistry)</a> dataset</p></li>
+<li><p>the <a class="reference external" href="https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_10k_v3?">10k PBMC (v3 chemistry)</a> dataset</p></li>
+</ul>
+<p>Uncomment this cell to create directories, download and unpack the data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_pbmc3k</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+    <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
+        <span class="s2">&quot;http://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz&quot;</span><span class="p">,</span>
+        <span class="n">known_hash</span><span class="o">=</span><span class="s2">&quot;sha256:847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5&quot;</span><span class="p">,</span>
+        <span class="n">path</span><span class="o">=</span><span class="s2">&quot;data/pbmc3k_v1&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+<span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">p_pbmc3k</span><span class="p">,</span> <span class="s2">&quot;r:gz&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">p_pbmc3k</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s2">&quot;data&quot;</span><span class="p">)</span>
+
+<span class="n">p_pbmc10k</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+    <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
+        <span class="s2">&quot;https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_10k_v3/pbmc_10k_v3_filtered_feature_bc_matrix.tar.gz&quot;</span><span class="p">,</span>
+        <span class="n">known_hash</span><span class="o">=</span><span class="s2">&quot;060af9e4370c6ad877e2987cf8cdc63a6d5c84e57875580f2be6c8e90748cf63&quot;</span><span class="p">,</span>
+        <span class="n">path</span><span class="o">=</span><span class="s2">&quot;data/pbmc10k_v3&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+<span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">p_pbmc10k</span><span class="p">,</span> <span class="s2">&quot;r:gz&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">p_pbmc10k</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s2">&quot;data&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-data">
+<h3>Load data<a class="headerlink" href="#load-data" title="Link to this heading">#</a></h3>
+<p>Here we load the two downloaded datasets from disk and create <code class="docutils literal notranslate"><span class="pre">AnnData</span></code> objects for them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata_pbmc3k</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_10x_mtx</span><span class="p">(</span><span class="n">p_pbmc3k</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;filtered_gene_bc_matrices/hg19&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">adata_pbmc10k</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_10x_mtx</span><span class="p">(</span><span class="n">p_pbmc10k</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;filtered_feature_bc_matrix&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;PBMC 3k (v1)&quot;</span>
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;PBMC 10k (v3)&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>... writing an h5ad cache file to speedup reading next time
+... writing an h5ad cache file to speedup reading next time
+</pre></div>
+</div>
+</div>
+</div>
+<p>To demonstrate that Pearson residuals select meaningful genes on these PBMC datasets, we will compare the gene selection to a set of marker genes that were identified in the <a class="reference external" href="https://scanpy-tutorials.readthedocs.io/en/latest/pbmc3k.html">PBMC3k tutorial</a>. They map to PBMC cell types as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;IL7R&#39;</span><span class="p">,</span>            <span class="c1"># CD4 T cells</span>
+ <span class="s1">&#39;LYZ&#39;</span><span class="p">,</span> <span class="s1">&#39;CD14&#39;</span><span class="p">,</span>     <span class="c1"># CD14+ Monocytes</span>
+ <span class="s1">&#39;MS4A1&#39;</span><span class="p">,</span>           <span class="c1"># B cells</span>
+ <span class="s1">&#39;CD8A&#39;</span><span class="p">,</span>            <span class="c1"># CD8 T cells</span>
+ <span class="s1">&#39;GNLY&#39;</span><span class="p">,</span> <span class="s1">&#39;NKG7&#39;</span><span class="p">,</span>    <span class="c1"># NK cells</span>
+ <span class="s1">&#39;FCGR3A&#39;</span><span class="p">,</span> <span class="s1">&#39;MS4A7&#39;</span><span class="p">,</span> <span class="c1"># FCGR3A+ Monocytes</span>
+ <span class="s1">&#39;FCER1A&#39;</span><span class="p">,</span> <span class="s1">&#39;CST3&#39;</span><span class="p">,</span>  <span class="c1"># Dendritic Cells</span>
+ <span class="s1">&#39;PPBP&#39;</span><span class="p">]</span>            <span class="c1"># Megakaryocytes</span>
+
+</pre></div>
+</div>
+<p>A good gene selection should include these differentially expressed genes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># marker genes from table in pbmc3k tutorial</span>
+<span class="n">markers</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;IL7R&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;LYZ&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;CD14&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MS4A1&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;CD8A&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;GNLY&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;NKG7&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;FCGR3A&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MS4A7&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;FCER1A&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;CST3&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;PPBP&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="perform-quality-control">
+<h2>Perform Quality control<a class="headerlink" href="#perform-quality-control" title="Link to this heading">#</a></h2>
+<p>First, we remove cells and genes with few counts, then remove outlier cells. Parameters and thresholds are inspired from <a class="reference external" href="https://scanpy-tutorials.readthedocs.io/en/latest/pbmc3k.html">the PBMC3k tutorial</a>.</p>
+<section id="basic-filtering">
+<h3>Basic filtering<a class="headerlink" href="#basic-filtering" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var_names_make_unique</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;: data shape:&quot;</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_cells</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">min_genes</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_genes</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">min_cells</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PBMC 3k (v1) : data shape: (2700, 32738)
+filtered out 19024 genes that are detected in less than 3 cells
+PBMC 10k (v3) : data shape: (11769, 33538)
+filtered out 232 cells that have less than 200 genes expressed
+filtered out 13246 genes that are detected in less than 3 cells
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="compute-quality-control-metrics">
+<h3>Compute quality control metrics<a class="headerlink" href="#compute-quality-control-metrics" title="Link to this heading">#</a></h3>
+<p>We compute number of deteced genes per cell, total counts per cell and percentage of mitochondrial genes per cell.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;mt&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;MT-&quot;</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">calculate_qc_metrics</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">qc_vars</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;mt&quot;</span><span class="p">],</span> <span class="n">percent_top</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log1p</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plot-quality-control-metrics">
+<h3>Plot quality control metrics<a class="headerlink" href="#plot-quality-control-metrics" title="Link to this heading">#</a></h3>
+<p>We plot all metrics and observe that both datasets have some outlier cells.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;:&quot;</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">violin</span><span class="p">(</span>
+        <span class="n">adata</span><span class="p">,</span>
+        <span class="p">[</span><span class="s2">&quot;n_genes_by_counts&quot;</span><span class="p">,</span> <span class="s2">&quot;total_counts&quot;</span><span class="p">,</span> <span class="s2">&quot;pct_counts_mt&quot;</span><span class="p">],</span>
+        <span class="n">jitter</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+        <span class="n">multi_panel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PBMC 3k (v1) :
+PBMC 10k (v3) :
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/13cc6c1d53e9a3aba72799cd93759ce396bc0cf762f3b46d5a762e2e276cd168.png"><img alt="../../_images/13cc6c1d53e9a3aba72799cd93759ce396bc0cf762f3b46d5a762e2e276cd168.png" height="381" src="../../_images/13cc6c1d53e9a3aba72799cd93759ce396bc0cf762f3b46d5a762e2e276cd168.png" width="1202" />
+</a>
+<a class="reference internal image-reference" href="../../_images/5f159fa54af4fc9b8f206c572e1b24b1f1eb24f3711032a9892df784cc5bdd7c.png"><img alt="../../_images/5f159fa54af4fc9b8f206c572e1b24b1f1eb24f3711032a9892df784cc5bdd7c.png" height="381" src="../../_images/5f159fa54af4fc9b8f206c572e1b24b1f1eb24f3711032a9892df784cc5bdd7c.png" width="1202" />
+</a>
+</div>
+</div>
+<p>Based on these metrics, we define outlier cells and remove them. Afterwards, we make sure that all genes are at least detected once in the remaining cells.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># define outliers and do the filtering for the 3k dataset</span>
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_mt&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">pct_counts_mt</span> <span class="o">&gt;</span> <span class="mi">5</span>
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">total_counts</span> <span class="o">&gt;</span> <span class="mi">5000</span>
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_ngenes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">n_genes_by_counts</span> <span class="o">&gt;</span> <span class="mi">2500</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_mt&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with high % of mitochondrial genes&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_total&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with large total counts&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_ngenes&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with large number of genes&quot;</span><span class="p">)</span>
+
+<span class="n">adata_pbmc3k</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_mt&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">adata_pbmc3k</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_total&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">adata_pbmc3k</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_ngenes&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_genes</span><span class="p">(</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">min_cells</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>57 cells with high % of mitochondrial genes
+69 cells with large total counts
+5 cells with large number of genes
+filtered out 2 genes that are detected in less than 1 cells
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># define outliers and do the filtering for the 10k dataset</span>
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_mt&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">pct_counts_mt</span> <span class="o">&gt;</span> <span class="mi">20</span>
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">total_counts</span> <span class="o">&gt;</span> <span class="mi">25000</span>
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_ngenes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">n_genes_by_counts</span> <span class="o">&gt;</span> <span class="mi">6000</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_mt&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with high % of mitochondrial genes&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_total&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with large total counts&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">&#39;outlier_ngenes&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> cells with large number of genes&quot;</span><span class="p">)</span>
+
+<span class="n">adata_pbmc10k</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_mt&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">adata_pbmc10k</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_total&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">adata_pbmc10k</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="p">[</span><span class="o">~</span><span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;outlier_ngenes&quot;</span><span class="p">],</span> <span class="p">:]</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_genes</span><span class="p">(</span><span class="n">adata_pbmc10k</span><span class="p">,</span> <span class="n">min_cells</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>494 cells with high % of mitochondrial genes
+75 cells with large total counts
+6 cells with large number of genes
+filtered out 1 genes that are detected in less than 1 cells
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="use-pearson-residuals-for-selection-of-highly-variable-genes">
+<h2>Use Pearson residuals for selection of highly variable genes<a class="headerlink" href="#use-pearson-residuals-for-selection-of-highly-variable-genes" title="Link to this heading">#</a></h2>
+<p>Analytic Pearson residuals can be used to identify biologically variable genes.
+For that, the observed counts are compared to the expected counts of a “null model”.
+This model includes no biological variability between cells.
+Pearson residuals are defined such that genes that are not differentially expressed will have variance close to 1.
+In contrast, if a gene is differentially expressed, it will deviate from the null model, causing larger residuals and residual variance &gt;1 for this gene.
+More details and comparisons to other gene selection methods can be found in <span id="id4">Lause <em>et al.</em> [<a class="reference internal" href="../../references.html#id36" title="Jan Lause, Philipp Berens, and Dmitry Kobak. Analytic pearson residuals for normalization of single-cell rna-seq umi data. Genome Biology, sep 2021. URL: https://doi.org/10.1186/s13059-021-02451-7, doi:10.1186/s13059-021-02451-7.">2021</a>]</span>.</p>
+<p>The call to <code class="docutils literal notranslate"><span class="pre">highly_variable_genes(flavor='pearson_residuals',n_top_genes=2000)</span></code> computes the residual variances and selects 2000 genes based on this.
+As shown in the plots below, cell type marker genes known <em>a priori</em> are successfully selected.</p>
+<section id="compute-2000-variable-genes-with-pearson-residuals">
+<h3>Compute 2000 variable genes with Pearson residuals<a class="headerlink" href="#compute-2000-variable-genes-with-pearson-residuals" title="Link to this heading">#</a></h3>
+<p>This will create the field <code class="docutils literal notranslate"><span class="pre">highly_variable</span></code>, indicating the 2000 genes that have the most variable Pearson residuals.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">experimental</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">highly_variable_genes</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">&quot;pearson_residuals&quot;</span><span class="p">,</span> <span class="n">n_top_genes</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>extracting highly variable genes
+--&gt; added
+    &#39;highly_variable&#39;, boolean vector (adata.var)
+    &#39;highly_variable_rank&#39;, float vector (adata.var)
+    &#39;highly_variable_nbatches&#39;, int vector (adata.var)
+    &#39;highly_variable_intersection&#39;, boolean vector (adata.var)
+    &#39;means&#39;, float vector (adata.var)
+    &#39;variances&#39;, float vector (adata.var)
+    &#39;residual_variances&#39;, float vector (adata.var)
+extracting highly variable genes
+--&gt; added
+    &#39;highly_variable&#39;, boolean vector (adata.var)
+    &#39;highly_variable_rank&#39;, float vector (adata.var)
+    &#39;highly_variable_nbatches&#39;, int vector (adata.var)
+    &#39;highly_variable_intersection&#39;, boolean vector (adata.var)
+    &#39;means&#39;, float vector (adata.var)
+    &#39;variances&#39;, float vector (adata.var)
+    &#39;residual_variances&#39;, float vector (adata.var)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plot-gene-selection">
+<h3>Plot gene selection<a class="headerlink" href="#plot-gene-selection" title="Link to this heading">#</a></h3>
+<p>To illustrate the selection procedure, we plot mean and residual variance of each gene, highlighting the selected genes (red). On top, we plot the known marker genes defined in the beginning (black). We can see that all of them are selected, as desired.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">adata</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">hvgs</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;highly_variable&quot;</span><span class="p">]</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;mean_counts&quot;</span><span class="p">],</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;residual_variances&quot;</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;mean_counts&quot;</span><span class="p">][</span><span class="n">hvgs</span><span class="p">],</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;residual_variances&quot;</span><span class="p">][</span><span class="n">hvgs</span><span class="p">],</span>
+        <span class="n">c</span><span class="o">=</span><span class="s2">&quot;tab:red&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;selected genes&quot;</span><span class="p">,</span>
+        <span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;mean_counts&quot;</span><span class="p">][</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">markers</span><span class="p">)],</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;residual_variances&quot;</span><span class="p">][</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">markers</span><span class="p">)],</span>
+        <span class="n">c</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;known marker genes&quot;</span><span class="p">,</span>
+        <span class="n">s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;mean expression&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;residual variance&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">])</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">&quot;right&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">&quot;top&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_ticks_position</span><span class="p">(</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks_position</span><span class="p">(</span><span class="s2">&quot;bottom&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x15859b150&gt;
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/2eba1ec7ea236ae4f0ec8644785ccb3e4c08e44a3615eb1f0fcecbf277c408ae.png"><img alt="../../_images/2eba1ec7ea236ae4f0ec8644785ccb3e4c08e44a3615eb1f0fcecbf277c408ae.png" height="446" src="../../_images/2eba1ec7ea236ae4f0ec8644785ccb3e4c08e44a3615eb1f0fcecbf277c408ae.png" width="815" />
+</a>
+</div>
+</div>
+</section>
+<section id="apply-gene-selection">
+<h3>Apply gene selection<a class="headerlink" href="#apply-gene-selection" title="Link to this heading">#</a></h3>
+<p>We subset both datasets to retain just the variable genes.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata_pbmc3k</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="p">[:,</span> <span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;highly_variable&quot;</span><span class="p">]]</span>
+<span class="n">adata_pbmc10k</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="p">[:,</span> <span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">&quot;highly_variable&quot;</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="print-resulting-adata-objects">
+<h3>Print resulting <code class="docutils literal notranslate"><span class="pre">adata</span></code> objects<a class="headerlink" href="#print-resulting-adata-objects" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata_pbmc3k</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>View of AnnData object with n_obs × n_vars = 2574 × 2000
+    obs: &#39;n_genes&#39;, &#39;n_genes_by_counts&#39;, &#39;total_counts&#39;, &#39;total_counts_mt&#39;, &#39;pct_counts_mt&#39;, &#39;outlier_mt&#39;, &#39;outlier_total&#39;, &#39;outlier_ngenes&#39;
+    var: &#39;gene_ids&#39;, &#39;n_cells&#39;, &#39;mt&#39;, &#39;n_cells_by_counts&#39;, &#39;mean_counts&#39;, &#39;pct_dropout_by_counts&#39;, &#39;total_counts&#39;, &#39;means&#39;, &#39;variances&#39;, &#39;residual_variances&#39;, &#39;highly_variable_rank&#39;, &#39;highly_variable&#39;
+    uns: &#39;name&#39;, &#39;hvg&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata_pbmc10k</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>View of AnnData object with n_obs × n_vars = 10968 × 2000
+    obs: &#39;n_genes&#39;, &#39;n_genes_by_counts&#39;, &#39;total_counts&#39;, &#39;total_counts_mt&#39;, &#39;pct_counts_mt&#39;, &#39;outlier_mt&#39;, &#39;outlier_total&#39;, &#39;outlier_ngenes&#39;
+    var: &#39;gene_ids&#39;, &#39;feature_types&#39;, &#39;n_cells&#39;, &#39;mt&#39;, &#39;n_cells_by_counts&#39;, &#39;mean_counts&#39;, &#39;pct_dropout_by_counts&#39;, &#39;total_counts&#39;, &#39;means&#39;, &#39;variances&#39;, &#39;residual_variances&#39;, &#39;highly_variable_rank&#39;, &#39;highly_variable&#39;
+    uns: &#39;name&#39;, &#39;hvg&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="transforming-raw-counts-to-pearson-residuals">
+<h2>Transforming raw counts to Pearson residuals<a class="headerlink" href="#transforming-raw-counts-to-pearson-residuals" title="Link to this heading">#</a></h2>
+<p>When computing Pearson residuals, the observed  UMI counts are compared to the expected counts of a “null model”. This model includes only technical factors, but no biological differences between cells. We then only keep the deviations from this model, the <em>residuals</em>, as representation of the data.</p>
+<p>This implicitly performs normalization by sequencing depth and variance stabilization: As the null model <em>expects</em> the technical sources of variance, they are removed from the data. In contrast, biological variance is preserved: The null model is designed not to predict biological differences between cells. As a result, it will deviate from the observed counts starkly whenever genes differ in their expression between subpopulations – and produce <em>large</em> residuals in return. This will even work for genes that mark only small subpopulations. An example of detecting a rare subpopulation consisting of just 50 cells with Pearson residuals is presented in <span id="id5">Lause <em>et al.</em> [<a class="reference internal" href="../../references.html#id36" title="Jan Lause, Philipp Berens, and Dmitry Kobak. Analytic pearson residuals for normalization of single-cell rna-seq umi data. Genome Biology, sep 2021. URL: https://doi.org/10.1186/s13059-021-02451-7, doi:10.1186/s13059-021-02451-7.">2021</a>]</span>.</p>
+<p>As a result, the transformed data will show less technical variability, and biological signals from variable genes will be amplified. Therefore, downstream processing like PCA will be dominated by biological rather then technical variances. This is why it makes sense to use Pearson residuals as basis for downstream processing.</p>
+<p>After reducing the dataset to the most variable genes in the previous steps, we will now transform our raw counts to residuals by calling <code class="docutils literal notranslate"><span class="pre">normalize_pearson_residuals(adata)</span></code>. In our example pipeline, we then apply PCA to reduce the dataset to the most relevant dimensions. We visualize this reduced representation with t-SNE and perform Leiden clustering, which is again taken from the <a class="reference external" href="https://scanpy-tutorials.readthedocs.io/en/latest/pbmc3k.html">PBMC3k tutorial</a>.</p>
+<p>This is just one of many possible pipelines: After PCA, you could also use UMAP or other embeddings to inspect the data, and cluster the data with a different algorithm than Leiden.</p>
+<section id="id6">
+<h3>Preparations<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>Because we will transform the raw data in <code class="docutils literal notranslate"><span class="pre">adata.X</span></code> to residuals in the next step, we first save a copy of the raw counts to <code class="docutils literal notranslate"><span class="pre">adata.layers['raw']</span></code>. Also, we save a depth-normalized and square-root transformed version of the data to <code class="docutils literal notranslate"><span class="pre">adata.layers['sqrt_norm']</span></code>, so we can use them for plotting normalized counts later. Further background on why to use the square-root transform here can be found in <span id="id7">Wagner [<a class="reference internal" href="../../references.html#id69" title="Florian Wagner. Straightforward clustering of single-cell rna-seq data with t-sne and dbscan. bioRxiv, 2020. URL: https://www.biorxiv.org/content/early/2020/04/09/770388, arXiv:https://www.biorxiv.org/content/early/2020/04/09/770388.full.pdf, doi:10.1101/770388.">2020</a>]</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># keep raw and depth-normalized counts for later</span>
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">&quot;raw&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">adata_pbmc3k</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">&quot;sqrt_norm&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">&quot;X&quot;</span><span class="p">])</span>
+
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">&quot;raw&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">adata_pbmc10k</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">&quot;sqrt_norm&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata_pbmc10k</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">&quot;X&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>normalizing counts per cell
+    finished (0:00:00)
+normalizing counts per cell
+    finished (0:00:00)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="compute-pearson-residuals">
+<h3>Compute Pearson residuals<a class="headerlink" href="#compute-pearson-residuals" title="Link to this heading">#</a></h3>
+<p>This will transform the sparse raw counts in <code class="docutils literal notranslate"><span class="pre">adata.X</span></code> to a dense matrix of Pearson residuals</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">experimental</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_pearson_residuals</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>computing analytic Pearson residuals on adata.X
+    finished (0:00:00)
+computing analytic Pearson residuals on adata.X
+    finished (0:00:00)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="compute-pca-and-t-sne">
+<h3>Compute PCA and t-SNE<a class="headerlink" href="#compute-pca-and-t-sne" title="Link to this heading">#</a></h3>
+<p>We now reduce the dimensionality of the data by running PCA on the Pearson residuals. On top, we run t-SNE for vizualisation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_comps</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">n_cells</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">tl</span><span class="o">.</span><span class="n">tsne</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">use_rep</span><span class="o">=</span><span class="s2">&quot;X_pca&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>computing PCA
+    with n_comps=50
+    finished (0:00:27)
+computing tSNE
+    using sklearn.manifold.TSNE
+    finished: added
+    &#39;X_tsne&#39;, tSNE coordinates (adata.obsm) (0:00:12)
+computing PCA
+    with n_comps=50
+    finished (0:00:15)
+computing tSNE
+    using sklearn.manifold.TSNE
+    finished: added
+    &#39;X_tsne&#39;, tSNE coordinates (adata.obsm) (0:00:27)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="compute-neighborhood-graph-and-leiden-clustering">
+<h3>Compute Neighborhood graph and Leiden clustering<a class="headerlink" href="#compute-neighborhood-graph-and-leiden-clustering" title="Link to this heading">#</a></h3>
+<p>Based on the PCA of Pearson resisuals, we also run a clustering.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">n_neighbors</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n_pcs</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">tl</span><span class="o">.</span><span class="n">leiden</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s2">&quot;igraph&quot;</span><span class="p">,</span> <span class="n">n_iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>computing neighbors
+    using &#39;X_pca&#39; with n_pcs = 50
+    finished: added to `.uns[&#39;neighbors&#39;]`
+    `.obsp[&#39;distances&#39;]`, distances for each pair of neighbors
+    `.obsp[&#39;connectivities&#39;]`, weighted adjacency matrix (0:00:01)
+running Leiden clustering
+    finished: found 14 clusters and added
+    &#39;leiden&#39;, the cluster labels (adata.obs, categorical) (0:00:00)
+computing neighbors
+    using &#39;X_pca&#39; with n_pcs = 50
+    finished: added to `.uns[&#39;neighbors&#39;]`
+    `.obsp[&#39;distances&#39;]`, distances for each pair of neighbors
+    `.obsp[&#39;connectivities&#39;]`, weighted adjacency matrix (0:00:10)
+running Leiden clustering
+    finished: found 25 clusters and added
+    &#39;leiden&#39;, the cluster labels (adata.obs, categorical) (0:00:00)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plot-leiden-clusters-on-tsne-and-pbmc-marker-genes">
+<h3>Plot Leiden clusters on tSNE and PBMC marker genes<a class="headerlink" href="#plot-leiden-clusters-on-tsne-and-pbmc-marker-genes" title="Link to this heading">#</a></h3>
+<p>Now, we show the clustering results on top of the t-SNE. Finally, we also show the normalized counts of each marker gene on the same t-SNE. This demonstrates that the clusters found in the Pearson residuals + PCA data representation coincides with ‘islands’ of known markers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">adata</span> <span class="ow">in</span> <span class="p">[</span><span class="n">adata_pbmc3k</span><span class="p">,</span> <span class="n">adata_pbmc10k</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="s2">&quot;:&quot;</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">tsne</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;leiden&quot;</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab20&quot;</span><span class="p">)</span>
+    <span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">tsne</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">markers</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;sqrt_norm&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PBMC 3k (v1) :
+PBMC 10k (v3) :
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/67a8f588f5e935db5d190240996d7ef24c757b99131454c54c9a4463823244a5.png"><img alt="../../_images/67a8f588f5e935db5d190240996d7ef24c757b99131454c54c9a4463823244a5.png" height="316" src="../../_images/67a8f588f5e935db5d190240996d7ef24c757b99131454c54c9a4463823244a5.png" width="331" />
+</a>
+<a class="reference internal image-reference" href="../../_images/915d74a745633da1ae5a4b91ea8bde5ace438f0cb3c103f3908c86e8166b46b1.png"><img alt="../../_images/915d74a745633da1ae5a4b91ea8bde5ace438f0cb3c103f3908c86e8166b46b1.png" height="856" src="../../_images/915d74a745633da1ae5a4b91ea8bde5ace438f0cb3c103f3908c86e8166b46b1.png" width="1278" />
+</a>
+<a class="reference internal image-reference" href="../../_images/2e949f6382ce68273faebe569154569a3ee12f69ebcd948c449e0354db3c3858.png"><img alt="../../_images/2e949f6382ce68273faebe569154569a3ee12f69ebcd948c449e0354db3c3858.png" height="296" src="../../_images/2e949f6382ce68273faebe569154569a3ee12f69ebcd948c449e0354db3c3858.png" width="389" />
+</a>
+<a class="reference internal image-reference" href="../../_images/c4c7363df186dd1e25bb52b3ab60a88f27e65c5fd273d15d0e8e90d084b61a10.png"><img alt="../../_images/c4c7363df186dd1e25bb52b3ab60a88f27e65c5fd273d15d0e8e90d084b61a10.png" height="856" src="../../_images/c4c7363df186dd1e25bb52b3ab60a88f27e65c5fd273d15d0e8e90d084b61a10.png" width="1278" />
+</a>
+</div>
+</div>
+</section>
+</section>
+<section id="optional-input-arguments">
+<h2>Optional input arguments<a class="headerlink" href="#optional-input-arguments" title="Link to this heading">#</a></h2>
+<p>The functions to compute analytic Pearson residuals have up to three optional arguments besides the raw counts:</p>
+<section id="overdispersion-parameter-theta">
+<h3>Overdispersion parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code><a class="headerlink" href="#overdispersion-parameter-theta" title="Link to this heading">#</a></h3>
+<p>To compute Pearson residuals, we need an estimation of the technical variance in the data.
+There is still a debate on which noise distribution is most appropiate for scRNA UMI data, with Poisson or the Negative binomial being likely candidates.
+We implemented the negative binomial model here, which is overdispersed compared to Poisson. The amount of overdispersion is controlled by the argument <code class="docutils literal notranslate"><span class="pre">theta</span></code>, where a smaller <code class="docutils literal notranslate"><span class="pre">theta</span></code> corresponds to larger overdispersion.
+<span id="id8">Lause <em>et al.</em> [<a class="reference internal" href="../../references.html#id36" title="Jan Lause, Philipp Berens, and Dmitry Kobak. Analytic pearson residuals for normalization of single-cell rna-seq umi data. Genome Biology, sep 2021. URL: https://doi.org/10.1186/s13059-021-02451-7, doi:10.1186/s13059-021-02451-7.">2021</a>]</span> recommend using the default <code class="docutils literal notranslate"><span class="pre">theta=100</span></code>, as noise in negative control data without biological variation was fit well by this value.
+If Poisson behavior is desired, the overdispersion parameter can instead be set to infinity (<code class="docutils literal notranslate"><span class="pre">theta=np.Inf</span></code>).</p>
+</section>
+<section id="clipping-threshold-clip">
+<h3>Clipping threshold <code class="docutils literal notranslate"><span class="pre">clip</span></code><a class="headerlink" href="#clipping-threshold-clip" title="Link to this heading">#</a></h3>
+<p>When a gene is expressed in only very few cells, and missing in all others, it will generate very large residuals for these few cells. In turn, these cells might dominate in downstream processing.
+To avoid such unbalanced behavior, <span id="id9">Hafemeister and Satija [<a class="reference internal" href="../../references.html#id20" title="Christoph Hafemeister and Rahul Satija. Normalization and variance stabilization of single-cell rna-seq data using regularized negative binomial regression. Genome Biology, dec 2019. URL: https://doi.org/10.1186/s13059-019-1874-1, doi:10.1186/s13059-019-1874-1.">2019</a>]</span> introduced a heuristic that clips all residuals to <code class="docutils literal notranslate"><span class="pre">+-sqrt(n_cells)</span></code>.
+This is the default behavior of all functions for Pearson residuals discussed here. If desired, a different threshold can be set using the <code class="docutils literal notranslate"><span class="pre">clip</span></code> argument. If no clipping is desired, use <code class="docutils literal notranslate"><span class="pre">clip=np.Inf</span></code>.</p>
+</section>
+<section id="chunksize-and-best-practice-to-obtain-pearson-residuals-for-large-datasets">
+<h3><code class="docutils literal notranslate"><span class="pre">chunksize</span></code> and best practice to obtain Pearson residuals for large datasets<a class="headerlink" href="#chunksize-and-best-practice-to-obtain-pearson-residuals-for-large-datasets" title="Link to this heading">#</a></h3>
+<p>Raw scRNA UMI counts are usually sparse, and can thus be stored efficiently for large datasets.
+However, when the count matrix is transformed to Pearson residuals, the data becomes dense.
+To avoid memory problems, we recommend that you reduce the size of your count matrix by gene selection, before running <code class="docutils literal notranslate"><span class="pre">normalize_pearson_residuals(adata)</span></code> on the reduced data.
+To perform RAM-efficient gene selection, use <code class="docutils literal notranslate"><span class="pre">highly_variable_genes(adata,flavor='pearson_residuals')</span></code> with the <code class="docutils literal notranslate"><span class="pre">chunksize</span></code> argument:
+This will still use Pearson residual variance to identify variable genes, but won’t compute all residuals at once.
+Reduce the <code class="docutils literal notranslate"><span class="pre">chunksize</span></code> as needed if you run into RAM issues during gene selection.
+Note that a very small chunksize will slow down the computation, so try to set it as large as possible with your resources.</p>
+<p>As an example, we used <code class="docutils literal notranslate"><span class="pre">chunksize=1000</span></code> when processing a dataset with 2 million cells in a machine with 500 GB RAM.
+For smaller machines, we would recommend to reduce this below 100.</p>
+</section>
+</section>
+<section id="wrapper-functions-for-pearson-residuals-preprocessing">
+<h2>Wrapper functions for Pearson residuals preprocessing<a class="headerlink" href="#wrapper-functions-for-pearson-residuals-preprocessing" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">scanpy.experimental.pp</span></code> module also ships two wrappers that run multiple pre-processing steps at once:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sc.experimental.pp.normalize_pearson_residuals_pca()</span></code> performs normalization by Pearson residuals and PCA in one go. This function is helpful to quickly obtain a Pearson residual-based data representation when highly variable genes are already defined, as only those are used by default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sc.experimental.pp.recipe_pearson_residuals()</span></code> performs gene selection and normalization by Pearson residuals, and PCA on top. This is intended to make the full Pearson residual preprocessing available in one step.</p></li>
+</ul>
+<p>All hyperparameters of the individual steps can still be controlled using the wrapper functions’ arguments. See the documentation for details.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<p>Wagner (2021), <em>Normalization methods for single-cell RNA-Seq data</em>, <a class="reference external" href="https://www.youtube.com/watch?v=huxkc2GH4lk&amp;amp;t=2s">Youtube</a></p>
+<p>Choudhary &amp; Satija (2022), <em>Comparison and evaluation of statistical error models for scRNA-seq</em>, <a class="reference external" href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02584-9">Genome Biology</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Experimental</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dask.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Using <code class="docutils literal notranslate"><span class="pre">dask</span></code> with Scanpy</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparations">Preparations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-data">Download data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#load-data">Load data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perform-quality-control">Perform Quality control</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-filtering">Basic filtering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-quality-control-metrics">Compute quality control metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-quality-control-metrics">Plot quality control metrics</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-pearson-residuals-for-selection-of-highly-variable-genes">Use Pearson residuals for selection of highly variable genes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-2000-variable-genes-with-pearson-residuals">Compute 2000 variable genes with Pearson residuals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-gene-selection">Plot gene selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-gene-selection">Apply gene selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#print-resulting-adata-objects">Print resulting <code class="docutils literal notranslate"><span class="pre">adata</span></code> objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transforming-raw-counts-to-pearson-residuals">Transforming raw counts to Pearson residuals</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Preparations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-pearson-residuals">Compute Pearson residuals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-pca-and-t-sne">Compute PCA and t-SNE</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-neighborhood-graph-and-leiden-clustering">Compute Neighborhood graph and Leiden clustering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-leiden-clusters-on-tsne-and-pbmc-marker-genes">Plot Leiden clusters on tSNE and PBMC marker genes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-input-arguments">Optional input arguments</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overdispersion-parameter-theta">Overdispersion parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clipping-threshold-clip">Clipping threshold <code class="docutils literal notranslate"><span class="pre">clip</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chunksize-and-best-practice-to-obtain-pearson-residuals-for-large-datasets"><code class="docutils literal notranslate"><span class="pre">chunksize</span></code> and best practice to obtain Pearson residuals for large datasets</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions-for-pearson-residuals-preprocessing">Wrapper functions for Pearson residuals preprocessing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Scanpy development team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, scverse.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from scanpy.readthedocs.io/en/stable/tutorials/experimental/pearson_residuals.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Feb 2026 14:49:42 GMT -->
+</html>
